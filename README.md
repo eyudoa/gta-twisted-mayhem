@@ -1,2 +1,0 @@
-# gta-twisted-mayhem
-index

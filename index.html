@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA: 扭曲的混亂 官方網站</title>
+<meta name="description" content="Grand Theft Auto: Twisted Mayhem（GTA: 扭曲的混亂）官方網站 — 六章完整同人動作史詩、官方模組庫與桌面啟動器介紹。">
+<meta name="theme-color" content="#ff9d2e">
+<style>
+:root{
+  --bg:#07080b;
+  --bg-soft:#0c0e13;
+  --panel:rgba(18,20,27,0.88);
+  --panel-strong:#14171f;
+  --border:rgba(255,255,255,0.085);
+  --border-strong:rgba(255,255,255,0.15);
+  --text:#f5f0e6;
+  --muted:#9c9b97;
+  --dim:#6f6e6b;
+  --accent:#ff9d2e;
+  --accent-bright:#ffc46b;
+  --accent-soft:rgba(255,157,46,0.14);
+  --good:#5fd58b;
+  --good-soft:rgba(95,213,139,0.13);
+  --bad:#ff6f6f;
+  --bad-soft:rgba(255,111,111,0.12);
+  --radius:18px;
+  --font-ui:"Microsoft JhengHei UI","Microsoft YaHei UI","Segoe UI","Noto Sans TC",sans-serif;
+  --font-display:"Bahnschrift","Arial Narrow","Microsoft JhengHei UI",sans-serif;
+  --font-mono:"Cascadia Mono","Consolas","Microsoft JhengHei UI",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:var(--font-ui);
+  font-size:14px;
+  line-height:1.6;
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(255,137,42,.18), transparent 62%),
+    radial-gradient(760px 480px at -8% 105%, rgba(255,150,60,.10), transparent 60%),
+    linear-gradient(160deg,#0a0b10 0%,#07080b 48%,#090a0e 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.28;
+}
+body::after{
+  content:"";position:fixed;left:-120px;top:34%;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,157,46,.08),transparent 68%);pointer-events:none;z-index:0;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font-family:inherit}
+button{color:inherit}
+.hidden{display:none !important}
+::selection{background:rgba(255,157,46,.35);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:99px;border:2px solid #08090d}
+::-webkit-scrollbar-track{background:#08090d}
+
+.site{position:relative;z-index:1;display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
+
+/* ============ Sidebar (same visual family as launcher) ============ */
+.sidebar{
+  position:sticky;top:0;height:100vh;padding:22px 16px 18px;display:flex;flex-direction:column;gap:22px;
+  border-right:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(12,13,18,.96),rgba(8,9,13,.92));
+  backdrop-filter:blur(16px);
+}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 4px}
+.brand-logo{width:54px;height:54px;border-radius:14px;object-fit:cover;border:1px solid rgba(255,184,88,.4);box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 24px rgba(255,157,46,.12);flex:none}
+.brand-name{font-family:var(--font-display);font-weight:800;letter-spacing:.04em;line-height:1.08;font-size:17px}
+.brand-sub{margin-top:3px;color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:700}
+.nav-wrap{display:flex;flex-direction:column;gap:8px}
+.nav-label{font-size:10px;letter-spacing:.2em;color:var(--dim);padding:0 8px;margin-bottom:2px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;padding:10px 10px;border-radius:13px;text-decoration:none;
+  border:1px solid transparent;color:var(--muted);transition:border-color .18s,background .18s,color .18s,transform .18s;
+}
+.nav-item:hover{background:rgba(255,255,255,.035);color:var(--text);border-color:var(--border)}
+.nav-item.active{
+  background:linear-gradient(90deg,rgba(255,157,46,.19),rgba(255,157,46,.055));
+  border-color:rgba(255,174,75,.48);color:#ffd699;
+  box-shadow:inset 0 0 0 1px rgba(255,174,75,.06),0 10px 26px rgba(0,0,0,.22);
+}
+.nav-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);flex:none}
+.nav-item.active .nav-icon{background:rgba(255,157,46,.2);border-color:rgba(255,174,75,.38);color:#ffd699}
+.nav-icon svg{width:17px;height:17px}
+.nav-text strong{display:block;font-size:13px;font-weight:700;line-height:1.3}
+.nav-text small{display:block;font-size:10px;color:var(--dim);margin-top:1px;line-height:1.35}
+.nav-item.active .nav-text small{color:rgba(255,210,150,.72)}
+.side-status{
+  margin-top:auto;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:14px;padding:11px 12px;
+  display:flex;gap:9px;align-items:flex-start;
+}
+.side-dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(95,213,139,.12);margin-top:5px;flex:none}
+.side-status strong{display:block;font-size:11.5px;font-weight:700}
+.side-status small{display:block;font-size:10px;color:var(--dim);margin-top:2px;line-height:1.5}
+.side-foot{font-size:9.5px;letter-spacing:.16em;color:var(--dim);padding:0 4px}
+
+/* ============ Mobile top bar ============ */
+.mobile-bar{display:none}
+.mobile-brand{display:flex;align-items:center;gap:8px;flex:none}
+.mobile-brand img{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid rgba(255,180,80,.35)}
+.mobile-brand strong{font-family:var(--font-display);font-size:13px;letter-spacing:.04em;display:block;line-height:1.05}
+.mobile-brand small{font-size:9px;letter-spacing:.14em;color:var(--accent);display:block;margin-top:2px}
+.mobile-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.mobile-nav::-webkit-scrollbar{display:none}
+.mobile-nav a{white-space:nowrap;font-size:11.5px;text-decoration:none;color:var(--muted);padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.03)}
+.mobile-nav a.active{color:#ffd699;border-color:rgba(255,174,75,.45);background:rgba(255,157,46,.14)}
+
+/* ============ Main & topbar ============ */
+.main{padding:26px 34px 34px;min-width:0;max-width:1500px;width:100%}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.topbar-kicker{font-size:10px;letter-spacing:.2em;color:var(--accent);font-weight:700;margin-bottom:4px}
+.topbar h1{font-size:24px;line-height:1.25;margin:0 0 4px;font-weight:800;letter-spacing:.01em}
+.topbar p{margin:0;color:var(--muted);font-size:12.5px}
+.top-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:3px}
+.lang-select-wrap{
+  display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--border-strong);background:rgba(255,255,255,.035);color:var(--muted);font-size:11.5px;
+}
+.lang-select-wrap svg{width:14px;height:14px;flex:none}
+.lang-select-wrap select{background:transparent;border:0;outline:none;color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer;padding-right:2px}
+.lang-select-wrap select option{color:#111;background:#fff}
+.top-chip{height:34px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--muted);font-size:11px;letter-spacing:.04em;font-family:var(--font-mono)}
+.top-chip.accent{color:var(--accent-bright);border-color:rgba(255,174,75,.28);background:rgba(255,157,46,.07)}
+
+/* ============ Shared components ============ */
+.panel{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:0 22px 50px rgba(0,0,0,.30);backdrop-filter:blur(14px);
+}
+.section-kicker{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--accent);line-height:1.4}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:9px 15px;
+  font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:none;border:1px solid var(--border-strong);
+  background:rgba(255,255,255,.045);color:var(--text);transition:transform .16s,border-color .16s,background .16s,box-shadow .16s;
+  line-height:1.2;
+}
+.btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.075)}
+.btn svg{width:15px;height:15px;flex:none}
+.btn.primary{
+  color:#1b1306;border-color:rgba(255,211,140,.5);
+  background:linear-gradient(180deg,#ffc16a,#ff9a28 58%,#f08a17);
+  box-shadow:0 10px 22px rgba(255,145,35,.22),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn.primary:hover{box-shadow:0 14px 28px rgba(255,145,35,.30);background:linear-gradient(180deg,#ffd083,#ffa63c 58%,#f5921f)}
+.btn.ghost{background:rgba(255,255,255,.03)}
+.btn.danger{border-color:rgba(255,111,111,.38);background:rgba(255,111,111,.08);color:#ff9a9a}
+.btn.danger:hover{background:rgba(255,111,111,.14)}
+.btn.small{padding:7px 11px;font-size:11.5px;border-radius:10px}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:700;
+  border:1px solid var(--border);background:rgba(255,255,255,.035);color:var(--muted);line-height:1.3;
+}
+.pill.accent{color:#ffcf8d;border-color:rgba(255,174,75,.32);background:rgba(255,157,46,.11)}
+.pill.good{color:#8be6ad;border-color:rgba(95,213,139,.32);background:var(--good-soft)}
+.pill.bad{color:#ff9d9d;border-color:rgba(255,111,111,.32);background:var(--bad-soft)}
+
+/* ============ Hero ============ */
+.hero-panel{
+  position:relative;overflow:hidden;padding:28px 30px;
+  display:grid;grid-template-columns:minmax(0,1.28fr) minmax(230px,.72fr);gap:26px;align-items:center;
+  background:
+    radial-gradient(620px 300px at 86% 8%, rgba(255,153,49,.17), transparent 65%),
+    linear-gradient(120deg,rgba(22,23,29,.93),rgba(14,15,21,.92));
+  border-color:rgba(255,174,75,.24);
+}
+.hero-panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,rgba(255,255,255,.035),transparent 38%);
+}
+.hero-copy{position:relative;z-index:1}
+.hero-kicker{font-family:var(--font-display);font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700;margin-bottom:10px}
+.hero-title{font-family:var(--font-display);font-weight:800;letter-spacing:.01em;font-size:clamp(32px,4.2vw,50px);line-height:1.12;margin:0 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.hero-title em{font-style:normal;color:var(--accent-bright)}
+.hero-desc{color:#c8c3b8;font-size:13.5px;line-height:1.85;margin:0 0 16px;max-width:660px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:13px}
+.hero-actions .btn{padding:11px 18px;font-size:13px}
+.hero-note{font-size:11px;color:var(--dim);margin:0}
+.hero-note strong{color:var(--accent-bright)}
+.hero-art{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:230px}
+.hero-glow{position:absolute;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,rgba(255,144,35,.30),rgba(255,144,35,.06) 48%,transparent 70%);filter:blur(4px)}
+.hero-logo{
+  position:relative;width:min(250px,78%);aspect-ratio:1/1;object-fit:cover;border-radius:24px;
+  border:1px solid rgba(255,192,100,.5);
+  box-shadow:0 26px 60px rgba(0,0,0,.62),0 0 0 8px rgba(255,157,46,.055),0 0 52px rgba(255,140,35,.2);
+  transform:rotate(2.5deg);
+}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.stat-card{
+  padding:15px 16px 14px;border-radius:16px;border:1px solid var(--border);
+  background:linear-gradient(155deg,rgba(22,24,32,.86),rgba(13,15,21,.82));
+  position:relative;overflow:hidden;
+}
+.stat-card::after{content:"";position:absolute;right:-22px;top:-24px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,rgba(255,157,46,.14),transparent 68%)}
+.stat-num{font-family:var(--font-display);font-size:31px;line-height:1;font-weight:800;color:var(--accent-bright)}
+.stat-label{font-size:12px;font-weight:700;margin-top:7px}
+.stat-sub{font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.5}
+
+/* ============ Sections ============ */
+.layer-section{margin-top:28px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 2px 13px}
+.section-head h2{font-family:var(--font-display);font-size:24px;letter-spacing:.01em;line-height:1.25;margin:3px 0 3px;font-weight:800}
+.section-head p{margin:0;color:var(--muted);font-size:12px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.feature-card{
+  padding:19px 19px 18px;border-radius:16px;border:1px solid var(--border);
+  background:linear-gradient(155deg,rgba(19,21,28,.9),rgba(12,14,20,.86));
+  transition:transform .18s,border-color .18s,box-shadow .18s;position:relative;overflow:hidden;
+}
+.feature-card:hover{transform:translateY(-2px);border-color:rgba(255,174,75,.34);box-shadow:0 18px 36px rgba(0,0,0,.32)}
+.feature-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.feature-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,157,46,.13);border:1px solid rgba(255,174,75,.28);color:var(--accent-bright)}
+.feature-icon svg{width:20px;height:20px}
+.feature-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:3px 8px}
+.feature-card h3{font-size:14.5px;line-height:1.35;margin:0 0 7px;font-weight:800}
+.feature-card p{margin:0;color:var(--muted);font-size:11.8px;line-height:1.78}
+
+/* ============ Mod workshop (same as launcher) ============ */
+.workshop-banner{
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:23px 25px;border-radius:var(--radius);border:1px solid rgba(255,174,75,.26);
+  background:
+    radial-gradient(520px 250px at 88% 0%, rgba(255,150,44,.19), transparent 68%),
+    linear-gradient(125deg,rgba(23,22,24,.95),rgba(15,16,21,.92));
+}
+.workshop-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.03),transparent 40%);pointer-events:none}
+.wb-copy{position:relative;z-index:1;max-width:800px}
+.wb-copy h2{font-family:var(--font-display);font-size:28px;line-height:1.2;margin:3px 0 7px;font-weight:800}
+.wb-copy p{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 13px}
+.wb-badges{display:flex;flex-wrap:wrap;gap:7px}
+.wb-icon{
+  width:66px;height:66px;border-radius:16px;flex:none;display:grid;place-items:center;
+  border:1px solid rgba(255,185,94,.58);background:radial-gradient(circle at 35% 25%,rgba(255,190,100,.2),rgba(255,137,36,.06));
+  box-shadow:0 0 28px rgba(255,150,44,.15);color:#ffd28b;position:relative;z-index:1;
+}
+.wb-icon svg{width:30px;height:30px}
+.catalog-panel{margin-top:13px;padding:20px 21px 22px}
+.catalog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:13px}
+.catalog-head h3{font-family:var(--font-display);font-size:20px;margin:2px 0 0;font-weight:800}
+.limit-rule{
+  display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border-radius:12px;
+  border:1px solid rgba(255,174,75,.18);background:rgba(255,157,46,.055);margin-bottom:13px;
+}
+.limit-rule .lr-key{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent-bright);white-space:nowrap;padding-top:1px}
+.limit-rule .lr-text{font-size:11.5px;color:#bcb6ab;line-height:1.65}
+.limit-rule svg{width:15px;height:15px;color:var(--accent);flex:none;margin-top:2px}
+.catalog-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:11px}
+.search-box{
+  flex:1;min-width:220px;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:11px;
+  border:1px solid var(--border);background:rgba(8,10,14,.66);color:var(--dim);
+}
+.search-box:focus-within{border-color:rgba(255,174,75,.42);box-shadow:0 0 0 3px rgba(255,157,46,.08)}
+.search-box svg{width:15px;height:15px;flex:none}
+.search-box input{flex:1;background:transparent;border:0;outline:none;color:var(--text);font-size:12px;min-width:0}
+.search-box input::placeholder{color:var(--dim)}
+.filter-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.filter-chip{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--border);
+  background:rgba(255,255,255,.025);color:var(--muted);padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.filter-chip:hover{border-color:var(--border-strong);color:var(--text)}
+.filter-chip .count{font-family:var(--font-mono);font-size:9.5px;color:var(--dim)}
+.filter-chip.active{color:#ffd699;border-color:rgba(255,174,75,.45);background:rgba(255,157,46,.14)}
+.filter-chip.active .count{color:rgba(255,210,150,.8)}
+.mods-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mod-card{
+  display:flex;flex-direction:column;gap:10px;padding:17px 17px 15px;border-radius:15px;
+  border:1px solid var(--border);background:linear-gradient(160deg,rgba(15,17,23,.86),rgba(12,13,19,.9));
+  transition:border-color .18s,transform .18s,box-shadow .18s;position:relative;overflow:hidden;
+}
+.mod-card::before{content:"";position:absolute;right:-40px;top:-46px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,157,46,.07),transparent 68%);pointer-events:none}
+.mod-card:hover{border-color:rgba(255,174,75,.35);transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.30)}
+.mod-card.is-small{border-color:rgba(95,213,139,.22)}
+.mod-card.is-small:hover{border-color:rgba(95,213,139,.42)}
+.mod-head{display:flex;gap:11px;align-items:flex-start;position:relative;z-index:1}
+.mod-icon{
+  width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(160deg,rgba(255,178,84,.18),rgba(255,137,36,.06));
+  border:1px solid rgba(255,181,88,.34);color:#ffd28b;font-family:var(--font-display);font-size:18px;font-weight:800;
+}
+.mod-card.is-small .mod-icon{background:linear-gradient(160deg,rgba(95,213,139,.16),rgba(95,213,139,.04));border-color:rgba(95,213,139,.32);color:#9cebb9}
+.mod-title-wrap{min-width:0;flex:1}
+.mod-name{font-size:14.5px;font-weight:800;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.mod-author{font-size:10.5px;color:var(--dim);margin-top:2px;letter-spacing:.04em}
+.mod-meta{display:flex;flex-wrap:wrap;gap:5px;position:relative;z-index:1}
+.mod-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;border:1px solid var(--border);
+  background:rgba(255,255,255,.025);font-size:9.8px;color:var(--muted);line-height:1.55;white-space:nowrap;font-weight:600;
+}
+.mod-pill.official{color:#ffd18c;border-color:rgba(255,174,75,.3);background:rgba(255,157,46,.09)}
+.mod-pill.direct{color:#8be6ad;border-color:rgba(95,213,139,.3);background:var(--good-soft)}
+.mod-pill.large{color:#ffab9d;border-color:rgba(255,111,111,.28);background:rgba(255,111,111,.08)}
+.mod-summary{margin:0;color:#c3bdb2;font-size:11.8px;line-height:1.75;position:relative;z-index:1;flex:1}
+.mod-details{border-top:1px solid rgba(255,255,255,.065);padding-top:9px;position:relative;z-index:1}
+.mod-details summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  color:var(--muted);font-size:11px;font-weight:700;padding:3px 0;user-select:none;
+}
+.mod-details summary::-webkit-details-marker{display:none}
+.mod-details summary::after{content:"+";font-family:var(--font-mono);font-size:15px;color:var(--accent);line-height:1;transition:transform .18s}
+.mod-details[open] summary::after{transform:rotate(45deg)}
+.mod-details summary:hover{color:var(--text)}
+.mod-details-body{padding:7px 0 2px;display:flex;flex-direction:column;gap:9px}
+.mod-detail-block span{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--dim);font-weight:700;margin-bottom:2px}
+.mod-detail-block p{margin:0;color:var(--muted);font-size:11.2px;line-height:1.72;white-space:pre-line;overflow-wrap:anywhere}
+.mod-detail-block code{font-family:var(--font-mono);font-size:10px;color:#b9b3a8;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:2px 5px;display:inline-block;overflow-wrap:anywhere;word-break:break-all}
+.mod-install-hint{font-size:10.3px;color:var(--dim);line-height:1.6;border-left:2px solid rgba(255,157,46,.35);padding-left:8px}
+.mod-foot{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:1px;position:relative;z-index:1}
+.mod-size-note{font-size:10px;color:var(--dim);line-height:1.5}
+.mod-size-note strong{color:var(--muted);font-weight:700}
+.mod-foot .btn{flex:none}
+.mod-card.is-small .mod-foot .btn.primary{background:linear-gradient(180deg,#82e3a8,#43bd77 58%,#37a568);color:#06170d;border-color:rgba(170,240,198,.5);box-shadow:0 10px 20px rgba(67,189,119,.16),inset 0 1px 0 rgba(255,255,255,.32)}
+.mod-card.is-small .mod-foot .btn.primary:hover{background:linear-gradient(180deg,#9aefb9,#52cd88 58%,#42b476)}
+.empty-state{padding:28px 14px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--border);border-radius:13px;background:rgba(255,255,255,.018)}
+
+/* ============ Launcher section ============ */
+.launcher-banner{
+  position:relative;overflow:hidden;padding:23px 25px;border-radius:var(--radius);
+  border:1px solid rgba(255,174,75,.22);
+  background:
+    radial-gradient(600px 240px at 92% 4%, rgba(255,142,34,.17), transparent 66%),
+    linear-gradient(125deg,rgba(24,22,23,.95),rgba(14,15,20,.93));
+}
+.launcher-banner::after{
+  content:"";position:absolute;right:24px;bottom:-58px;width:170px;height:170px;border-radius:50%;
+  border:1px dashed rgba(255,174,75,.16);pointer-events:none;
+}
+.launcher-banner h2{font-family:var(--font-display);font-size:28px;line-height:1.2;margin:3px 0 7px;font-weight:800}
+.launcher-banner p{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 13px;max-width:860px}
+.launcher-showcase{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(290px,.83fr);gap:13px;margin-top:13px;align-items:start}
+.shot-card{padding:12px;border-radius:17px}
+.shot-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.shot-tab{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);
+  color:var(--muted);font-size:11px;font-weight:700;padding:5px 11px;cursor:pointer;transition:all .15s;
+}
+.shot-tab:hover{color:var(--text);border-color:var(--border-strong)}
+.shot-tab.active{color:#ffd699;border-color:rgba(255,174,75,.44);background:rgba(255,157,46,.14)}
+.shot-tab svg{width:13px;height:13px}
+.shot-window{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#050608;box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.shot-window-bar{height:27px;display:flex;align-items:center;gap:6px;padding:0 10px;background:linear-gradient(180deg,#1b1d25,#12141a);border-bottom:1px solid rgba(255,255,255,.07)}
+.win-dot{width:7px;height:7px;border-radius:50%;background:#4c4d55}
+.win-dot.r{background:#e46e66}.win-dot.y{background:#e6b85c}.win-dot.g{background:#62c27a}
+.shot-window-title{margin-left:5px;font-size:9.5px;color:var(--dim);font-family:var(--font-mono);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot-frame{line-height:0;background:#0a0b0f}
+.shot-frame img{width:100%;height:auto;display:block}
+.shot-caption{margin:9px 2px 1px;color:var(--dim);font-size:10.5px;line-height:1.65}
+.launcher-feature-list{padding:5px 16px;display:flex;flex-direction:column}
+.lf-item{display:flex;gap:11px;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.065)}
+.lf-item:last-child{border-bottom:0}
+.lf-num{
+  width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;
+  background:rgba(255,157,46,.12);border:1px solid rgba(255,174,75,.28);color:var(--accent-bright);
+  font-family:var(--font-display);font-size:12px;font-weight:800;margin-top:1px;
+}
+.lf-item h3{font-size:13px;margin:0 0 4px;font-weight:800;line-height:1.4}
+.lf-item p{font-size:11.4px;line-height:1.75;color:var(--muted);margin:0}
+.launcher-note{margin-top:13px;padding:12px 15px;border-radius:13px;border:1px solid var(--border);background:rgba(255,255,255,.025);display:flex;gap:9px;align-items:flex-start;color:var(--dim);font-size:10.8px;line-height:1.7}
+.launcher-note svg{width:15px;height:15px;color:var(--accent);flex:none;margin-top:2px}
+
+/* ============ Guide ============ */
+.guide-hero{padding:22px 25px;border-radius:var(--radius);border:1px solid rgba(255,174,75,.2);background:radial-gradient(520px 220px at 90% 0%,rgba(255,150,44,.12),transparent 66%),linear-gradient(125deg,rgba(20,22,28,.92),rgba(13,15,20,.9))}
+.guide-hero h2{font-family:var(--font-display);font-size:26px;margin:3px 0 6px;line-height:1.2;font-weight:800}
+.guide-hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}
+.guide-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:13px}
+.step-card{padding:19px 18px;border-radius:16px;border:1px solid var(--border);background:linear-gradient(158deg,rgba(20,22,29,.9),rgba(12,14,20,.88));position:relative;overflow:hidden}
+.step-card::after{content:attr(data-step);position:absolute;right:12px;top:4px;font-family:var(--font-display);font-size:56px;font-weight:800;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
+.step-top{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.step-badge{font-family:var(--font-display);font-size:12px;font-weight:800;color:#1b1306;background:linear-gradient(180deg,#ffc46b,#ff9a28);border-radius:9px;padding:4px 8px;line-height:1;box-shadow:0 6px 14px rgba(255,145,35,.18)}
+.step-card h3{font-size:14px;margin:0;font-weight:800;position:relative;z-index:1}
+.step-card p{margin:0;color:var(--muted);font-size:11.6px;line-height:1.8;position:relative;z-index:1}
+.guide-bottom-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:13px;margin-top:13px}
+.limit-card,.manual-card{padding:19px 20px;border-radius:16px}
+.limit-card{border-color:rgba(255,174,75,.25);background:radial-gradient(400px 200px at 100% 0%,rgba(255,150,44,.1),transparent 66%),linear-gradient(155deg,rgba(21,21,25,.93),rgba(13,14,20,.9))}
+.limit-card h3,.manual-card h3{font-size:14.5px;margin:0 0 7px;font-weight:800}
+.limit-card p,.manual-card p{margin:0;color:var(--muted);font-size:11.6px;line-height:1.8}
+.limit-gauge{margin:15px 0 10px}
+.gauge-track{height:12px;border-radius:99px;background:linear-gradient(90deg,rgba(95,213,139,.7) 0%,rgba(95,213,139,.7) 55%,rgba(255,157,46,.85) 55%,rgba(255,157,46,.85) 67%,rgba(255,111,111,.34) 67%,rgba(255,111,111,.2) 100%);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 4px rgba(0,0,0,.35)}
+.gauge-labels{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:10px;color:var(--dim)}
+.gauge-labels span:nth-child(2){color:var(--accent-bright);font-weight:700}
+.gauge-labels span:last-child{color:#ff9f9f}
+.limit-note{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,174,75,.18);background:rgba(255,157,46,.055);color:#bdb6aa;font-size:10.8px;line-height:1.7;margin-top:12px !important}
+.limit-note svg{width:14px;height:14px;color:var(--accent);flex:none;margin-top:2px}
+.manual-card{background:linear-gradient(155deg,rgba(19,22,27,.9),rgba(12,14,19,.88))}
+.manual-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+
+/* ============ Footer ============ */
+.site-footer{margin-top:30px;padding:20px 4px 4px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:10.5px;line-height:1.8}
+.site-footer .disclaimer{max-width:760px}
+.site-footer .copy{white-space:nowrap;letter-spacing:.06em}
+
+/* ============ Modal & toast ============ */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:70;background:rgba(3,4,7,.74);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal-card{
+  width:min(520px,100%);background:linear-gradient(160deg,#18191f,#101117);border:1px solid rgba(255,174,75,.32);
+  border-radius:20px;padding:24px 24px 20px;box-shadow:0 34px 80px rgba(0,0,0,.66),0 0 60px rgba(255,140,35,.08);
+  position:relative;animation:modalIn .18s ease-out;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-icon{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:13px;
+  background:rgba(255,157,46,.14);border:1px solid rgba(255,174,75,.38);color:var(--accent-bright);
+}
+.modal-icon svg{width:23px;height:23px}
+.modal-card h3{font-family:var(--font-display);font-size:26px;margin:3px 0 7px;line-height:1.2;font-weight:800}
+.modal-desc{margin:0 0 12px;color:var(--muted);font-size:12.3px;line-height:1.8}
+.modal-callout{
+  border-radius:13px;border:1px solid rgba(255,111,111,.34);background:linear-gradient(135deg,rgba(255,111,111,.12),rgba(255,157,46,.07));
+  padding:12px 14px;color:#ffd3c8;font-weight:800;font-size:13px;line-height:1.5;margin-bottom:10px;
+}
+.modal-steps{margin:0 0 17px;color:var(--dim);font-size:11px;line-height:1.75}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.toast{
+  position:fixed;right:22px;bottom:22px;z-index:90;max-width:min(420px,calc(100vw - 32px));
+  display:flex;align-items:center;gap:9px;padding:11px 15px;border-radius:13px;
+  background:rgba(17,19,25,.96);border:1px solid rgba(255,174,75,.34);color:var(--text);
+  box-shadow:0 20px 46px rgba(0,0,0,.5);font-size:12px;font-weight:700;line-height:1.5;
+  animation:toastIn .2s ease-out;
+}
+.toast svg{width:17px;height:17px;color:var(--accent-bright);flex:none}
+.toast.good{border-color:rgba(95,213,139,.4)}
+.toast.good svg{color:var(--good)}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ Responsive ============ */
+@media (max-width:1180px){
+  .main{padding:22px 22px 30px}
+  .mods-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .launcher-showcase{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)}
+}
+@media (max-width:980px){
+  .site{display:block}
+  .sidebar{display:none}
+  .mobile-bar{
+    display:flex;flex-direction:column;gap:9px;position:sticky;top:0;z-index:45;
+    padding:10px 15px 9px;border-bottom:1px solid var(--border);
+    background:rgba(9,10,14,.94);backdrop-filter:blur(16px);
+  }
+  .mobile-bar-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .mobile-bar .lang-select-wrap{height:30px;padding:0 8px}
+  .main{padding:17px 16px 28px;max-width:none}
+  .topbar{margin-bottom:14px}
+  .topbar h1{font-size:21px}
+  .topbar .top-controls{display:none}
+  .hero-panel{grid-template-columns:1fr;padding:23px 20px;gap:18px}
+  .hero-art{order:-1;min-height:auto}
+  .hero-logo{width:168px;border-radius:20px}
+  .hero-glow{width:220px;height:220px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .launcher-showcase{grid-template-columns:1fr}
+  .guide-bottom-grid{grid-template-columns:1fr}
+  .guide-steps{grid-template-columns:1fr}
+  .workshop-banner{padding:20px}
+  .wb-icon{width:54px;height:54px;border-radius:14px}
+  .wb-icon svg{width:25px;height:25px}
+  .launcher-banner,.guide-hero{padding:20px}
+}
+@media (max-width:640px){
+  .main{padding:14px 12px 24px}
+  .hero-title{font-size:31px}
+  .hero-desc{font-size:12.5px}
+  .feature-grid{grid-template-columns:1fr}
+  .mods-grid{grid-template-columns:1fr}
+  .catalog-panel{padding:16px 13px 17px}
+  .catalog-head{flex-direction:column;gap:7px}
+  .workshop-banner{flex-direction:column-reverse;align-items:flex-start;gap:13px;padding:18px 16px}
+  .workshop-banner .wb-icon{width:48px;height:48px}
+  .wb-copy h2,.launcher-banner h2,.guide-hero h2{font-size:23px}
+  .section-head h2{font-size:21px}
+  .stat-num{font-size:27px}
+  .stat-card{padding:13px 13px 12px}
+  .hero-actions .btn{flex:1 1 auto}
+  .shot-card{padding:9px}
+  .modal-card{padding:20px 17px 16px}
+  .modal-actions .btn{flex:1}
+  .toast{right:12px;bottom:12px;left:12px}
+  .site-footer{padding-top:16px}
+  .site-footer .copy{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="site">
+  <!-- ================= Sidebar ================= -->
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="GTA: Twisted Mayhem Official Website" style="text-decoration:none">
+      <img class="brand-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PcT7bgRKIoEOBHxtE7IcM83on0D" alt="GTA: Twisted Mayhem logo" width="54" height="54">
+      <div>
+        <div class="brand-name">TWISTED<br>MAYHEM</div>
+        <div class="brand-sub" data-i18n="brand.sub">官方網站</div>
+      </div>
+    </a>
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <div class="nav-label" data-i18n="nav.label">導航</div>
+      <a class="nav-item active" href="#home" data-nav="home">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>
+        <span class="nav-text"><strong data-i18n="nav.home">首頁</strong><small data-i18n="nav.homeSub">遊戲與官方網站</small></span>
+      </a>
+      <a class="nav-item" href="#features" data-nav="features">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8L6.8 19l1-5.9-4.3-4.1 5.9-.9z"/></svg></span>
+        <span class="nav-text"><strong data-i18n="nav.features">遊戲特色</strong><small data-i18n="nav.featuresSub">物理・AI・六章故事</small></span>
+      </a>
+      <a class="nav-item" href="#mods" data-nav="mods">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.2 8.6 12 14l8.8-5.4"/><path d="M12 14v7"/></svg></span>
+        <span class="nav-text"><strong data-i18n="nav.mods">官方模組庫</strong><small data-i18n="nav.modsSub">13 個官方模組</small></span>
+      </a>
+      <a class="nav-item" href="#launcher" data-nav="launcher">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 2.3 4.8 5.5 4.8 9.2L18 15l-3 3-2-.4a10 10 0 0 1-2 0L9 18l-3-3 1.2-2.8C7.2 8.5 8.8 5.3 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="m8.5 17-2 3 3-.8M15.5 17l2 3-3-.8"/></svg></span>
+        <span class="nav-text"><strong data-i18n="nav.launcher">啟動器</strong><small data-i18n="nav.launcherSub">下載・安裝・啟動・卸載</small></span>
+      </a>
+      <a class="nav-item" href="#guide" data-nav="guide">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
+        <span class="nav-text"><strong data-i18n="nav.guide">下載指南</strong><small data-i18n="nav.guideSub">8 KB 上限與安裝流程</small></span>
+      </a>
+    </nav>
+    <div class="side-status">
+      <span class="side-dot"></span>
+      <div>
+        <strong data-i18n="side.statusTitle">官方網站已就緒</strong>
+        <small id="sideStatusSub">官方模組庫 · 13 個模組</small>
+      </div>
+    </div>
+    <div class="side-foot">OFFICIAL SITE · v1.1.0</div>
+  </aside>
+
+  <!-- ================= Mobile bar ================= -->
+  <div class="mobile-bar">
+    <div class="mobile-bar-row">
+      <a class="mobile-brand" href="#home" style="text-decoration:none">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PcT7bgRKIoEOBHxtE7IcM83on0D" alt="GTA: Twisted Mayhem logo" width="34" height="34">
+        <span><strong>TWISTED MAYHEM</strong><small data-i18n="brand.sub">官方網站</small></span>
+      </a>
+      <label class="lang-select-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        <select class="lang-select" aria-label="Language">
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#home" data-nav="home" class="active" data-i18n="nav.home">首頁</a>
+      <a href="#features" data-nav="features" data-i18n="nav.features">遊戲特色</a>
+      <a href="#mods" data-nav="mods" data-i18n="nav.mods">官方模組庫</a>
+      <a href="#launcher" data-nav="launcher" data-i18n="nav.launcher">啟動器</a>
+      <a href="#guide" data-nav="guide" data-i18n="nav.guide">下載指南</a>
+    </nav>
+  </div>
+
+  <!-- ================= Main ================= -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-kicker">GTA-TM OFFICIAL WEBSITE</div>
+        <h1 id="pageTitle">官方網站</h1>
+        <p id="pageSub">遊戲介紹、官方模組與啟動器</p>
+      </div>
+      <div class="top-controls">
+        <label class="lang-select-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <select class="lang-select" aria-label="Language">
+            <option value="zh-Hant">繁體中文</option>
+            <option value="zh-Hans">简体中文</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <span class="top-chip">Windows x64</span>
+        <span class="top-chip accent">v1.1.0</span>
+      </div>
+    </header>
+
+    <!-- ============ HOME ============ -->
+    <section id="home">
+      <div class="panel hero-panel">
+        <div class="hero-copy">
+          <div class="hero-kicker">GRAND THEFT AUTO: TWISTED MAYHEM</div>
+          <h2 class="hero-title" data-i18n-html="hero.title">扭曲的<em>混亂</em></h2>
+          <p class="hero-desc" data-i18n="hero.desc">六章完整同人動作史詩。從序章一路殺到第六章「山雨」，在街頭射擊、搶劫、飛車，帶著更聰明的敵人、原生布娃娃物理與官方模組工坊，寫下屬於你的結局。</p>
+          <div class="hero-badges">
+            <span class="pill accent" data-i18n="hero.b1">同人動作遊戲</span>
+            <span class="pill" data-i18n="hero.b2">六章完整版</span>
+            <span class="pill" data-i18n="hero.b3">五條結局</span>
+            <span class="pill good" data-i18n="hero.b4">官方模組工坊</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" href="#mods">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+              <span data-i18n="hero.ctaMods">探索官方模組</span>
+            </a>
+            <a class="btn ghost" href="#launcher">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 2.3 4.8 5.5 4.8 9.2L18 15l-3 3-2-.4a10 10 0 0 1-2 0L9 18l-3-3 1.2-2.8C7.2 8.5 8.8 5.3 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="m8.5 17-2 3 3-.8M15.5 17l2 3-3-.8"/></svg>
+              <span data-i18n="hero.ctaLauncher">認識啟動器</span>
+            </a>
+          </div>
+          <p class="hero-note" data-i18n-html="hero.note">官網直接下載上限 <strong>8 KB</strong>；超過上限會提示前往啟動器下載。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <img class="hero-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PcT7bgRKIoEOBHxtE7IcM83on0D" alt="GTA: Twisted Mayhem Logo" width="250" height="250">
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">6</div>
+          <div class="stat-label" data-i18n="stats.chapters.label">章主線劇情</div>
+          <div class="stat-sub" data-i18n="stats.chapters.sub">序章 → 第六章「山雨」</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">13</div>
+          <div class="stat-label" data-i18n="stats.mods.label">個官方模組</div>
+          <div class="stat-sub" data-i18n="stats.mods.sub">任務・趣味・畫質・範例</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label" data-i18n="stats.versions.label">個遊戲版本</div>
+          <div class="stat-sub" data-i18n="stats.versions.sub">最新版 1.1.0 + 舊版 v1.0.0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label" data-i18n="stats.languages.label">種介面語言</div>
+          <div class="stat-sub" data-i18n="stats.languages.sub">繁體中文・简体中文・English</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features" class="layer-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" data-i18n="layer.features.kicker">LAYER 01 · GAME WORLD</span>
+          <h2 data-i18n="layer.features.title">遊戲特色</h2>
+          <p data-i18n="layer.features.desc">原生引擎、完整劇情與官方模組，一套搞定。</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v4m0 0-4 2m4-2 4 2M8 13l-2 6m2-6 2 2 2-1m4-1 2 6m-2-6-2 2-2-1"/><path d="M10 16h4"/></svg></span>
+            <span class="feature-tag">NATIVE PHYSICS</span>
+          </div>
+          <h3 data-i18n="f1.title">原生布娃娃引擎</h3>
+          <p data-i18n="f1.desc">敵人、行人與玩家死亡時由多關節 Verlet 物理骨架倒地，具備重力、碰撞、關節限制與衝擊力；原生內建，不依賴模組。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7v3a3 3 0 0 0 3 3h1v-6H7v-.5a5 5 0 0 1 10 0V10h-2v6h1a3 3 0 0 0 3-3v-3a7 7 0 0 0-7-7z"/><path d="M12 17v2a2 2 0 0 0 4 0"/></svg></span>
+            <span class="feature-tag">TACTICAL AI</span>
+          </div>
+          <h3 data-i18n="f2.title">更聰明的戰術 AI</h3>
+          <p data-i18n="f2.desc">敵人會判斷視線遮擋、側翼包抄、中距離走位、受擊找掩體、低血量撤退，還會分群保持間距與繞路。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8.5 8h7M8.5 11.5h5"/></svg></span>
+            <span class="feature-tag">6 CHAPTERS</span>
+          </div>
+          <h3 data-i18n="f3.title">六章主線與五條結局</h3>
+          <p data-i18n="f3.desc">從序章到第六章「山雨」，包含 6 位主角、皮卡爾島、摩根山居、成年傑克自由探索與五種結局分支。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+            <span class="feature-tag">SAVE &amp; CHEATS</span>
+          </div>
+          <h3 data-i18n="f4.title">存檔與作弊碼</h3>
+          <p data-i18n="f4.desc">支援自動存檔、手動多存檔位、SAV 匯出匯入；報紙分類廣告藏有 6 位數作弊碼，解鎖無敵、召喚車輛、全武器等效果。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.2 8.6 12 14l8.8-5.4"/><path d="M12 14v7"/></svg></span>
+            <span class="feature-tag">OFFICIAL MODS</span>
+          </div>
+          <h3 data-i18n="f5.title">官方模組工坊</h3>
+          <p data-i18n="f5.desc">13 個官方模組隨啟動器內建：5 個任務模組共 15 張可重複委託、6 個趣味玩法、畫質升級與範例模組。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/></svg></span>
+            <span class="feature-tag">DESKTOP APP</span>
+          </div>
+          <h3 data-i18n="f6.title">啟動器整合體驗</h3>
+          <p data-i18n="f6.desc">Electron 桌面啟動器整合多版本下載、自動尋找 GTA-TM.exe、一鍵啟動、官方工坊與一鍵卸載，三語介面即時切換。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ MODS ============ -->
+    <section id="mods" class="layer-section">
+      <div class="workshop-banner">
+        <div class="wb-copy">
+          <span class="section-kicker" data-i18n="mods.banner.kicker">OFFICIAL MOD WORKSHOP</span>
+          <h2 data-i18n="mods.banner.title">官方模組庫</h2>
+          <p data-i18n="mods.banner.desc">所有模組皆由 GTA-TM 自製。8 KB 以下的小檔案可直接從官網下載；超過 8 KB 的模組請到啟動器工坊一鍵安裝，版本與更新日誌都在那裡。</p>
+          <div class="wb-badges">
+            <span class="pill accent" data-i18n="mods.banner.b1">官方審核</span>
+            <span class="pill accent" data-i18n="mods.banner.b2">13 個官方模組</span>
+            <span class="pill" data-i18n="mods.banner.b3">檔案大小限制 8 KB</span>
+          </div>
+        </div>
+        <div class="wb-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.2 8.6 12 14l8.8-5.4"/><path d="M12 14v7"/></svg>
+        </div>
+      </div>
+
+      <div class="panel catalog-panel">
+        <div class="catalog-head">
+          <div>
+            <span class="section-kicker" data-i18n="mods.catalog.kicker">OFFICIAL CATALOG</span>
+            <h3 data-i18n="mods.catalog.title">官方模組列表</h3>
+          </div>
+          <span class="pill good" id="modsStatusChip">已就緒 · 13 個模組</span>
+        </div>
+
+        <div class="limit-rule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.3" r=".8" fill="currentColor" stroke="none"/></svg>
+          <span class="lr-key" data-i18n="mods.rule.label">官網下載規則</span>
+          <span class="lr-text" data-i18n="mods.rule.text">檔案大小 ≤ 8 KB 可直接下載；超過 8 KB 會彈出提示「檔案過大，請前往啟動器下載」。</span>
+        </div>
+
+        <div class="catalog-controls">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="modSearch" type="search" autocomplete="off" data-i18n-placeholder="mods.searchPlaceholder" placeholder="搜尋模組名稱、作者或說明…">
+          </label>
+        </div>
+        <div class="filter-row" id="modFilters"></div>
+        <div class="mods-grid" id="modGrid"></div>
+        <div class="empty-state hidden" id="modEmpty">找不到符合條件的模組。</div>
+      </div>
+    </section>
+
+    <!-- ============ LAUNCHER ============ -->
+    <section id="launcher" class="layer-section">
+      <div class="launcher-banner">
+        <span class="section-kicker" data-i18n="layer.launcher.kicker">LAYER 03 · DESKTOP LAUNCHER</span>
+        <h2 data-i18n="layer.launcher.title">比遊戲還順手的啟動器</h2>
+        <p data-i18n="layer.launcher.desc">下載頁、版本卡片、官方工坊、模組安裝教程、一鍵啟動與一鍵卸載，全部收在同一套暖黑橘色調的桌面介面裡。官網跟它用同一套配色與分層風格，一眼就認得。</p>
+        <div class="wb-badges">
+          <span class="pill accent">Electron 桌面版</span>
+          <span class="pill" data-i18n="launcher.b2">繁體中文・简体中文・English</span>
+          <span class="pill good" data-i18n="launcher.b3">一鍵安裝／卸載</span>
+          <span class="pill" data-i18n="launcher.b4">離線模組工坊</span>
+        </div>
+      </div>
+
+      <div class="launcher-showcase">
+        <div class="shot-card panel">
+          <div class="shot-tabs" role="tablist" aria-label="Launcher preview">
+            <button class="shot-tab active" data-shot="workshop" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5z"/><path d="M3.2 8.6 12 14l8.8-5.4"/></svg>
+              <span data-i18n="launcher.tab.workshop">模組工坊</span>
+            </button>
+            <button class="shot-tab" data-shot="launch" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m9 6 8 6-8 6z"/></svg>
+              <span data-i18n="launcher.tab.launch">啟動遊戲</span>
+            </button>
+          </div>
+          <div class="shot-window">
+            <div class="shot-window-bar">
+              <span class="win-dot r"></span><span class="win-dot y"></span><span class="win-dot g"></span>
+              <span class="shot-window-title" id="shotWindowTitle">GTA-TM Launcher — Mod Workshop</span>
+            </div>
+            <div class="shot-frame">
+              <img id="shotImage" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MlbDbSGiuoIEH7xH6sDchPOznCh" alt="GTA-TM Launcher 模組工坊" width="1280" height="793">
+            </div>
+          </div>
+          <p class="shot-caption" id="shotCaption">官方模組工坊：13 個模組、搜尋、分類、一鍵安裝與卸載。</p>
+        </div>
+
+        <div class="launcher-side">
+          <div class="panel launcher-feature-list">
+            <div class="lf-item">
+              <span class="lf-num">01</span>
+              <div>
+                <h3 data-i18n="lf1.title">多版本下載與安裝</h3>
+                <p data-i18n="lf1.desc">下載頁可選最新版 1.1.0 或舊版 v1.0.0（第一次大型正式版，可直接跳關）；兩版路徑分開，下載進度、複製安裝包與無聲安裝全自動完成。</p>
+              </div>
+            </div>
+            <div class="lf-item">
+              <span class="lf-num">02</span>
+              <div>
+                <h3 data-i18n="lf2.title">官方模組工坊</h3>
+                <p data-i18n="lf2.desc">13 個官方模組一鍵安裝、更新與卸載；離線也能瀏覽目錄，其他模組設定不會被覆蓋。</p>
+              </div>
+            </div>
+            <div class="lf-item">
+              <span class="lf-num">03</span>
+              <div>
+                <h3 data-i18n="lf3.title">一鍵啟動與一鍵卸載</h3>
+                <p data-i18n="lf3.desc">儲存路徑後直接啟動 GTA-TM.exe；也能在啟動遊戲頁一鍵卸載遊戲，走官方卸載程式並清除殘留資料夾與設定。</p>
+              </div>
+            </div>
+            <div class="lf-item">
+              <span class="lf-num">04</span>
+              <div>
+                <h3 data-i18n="lf4.title">三語介面與模組安裝教程</h3>
+                <p data-i18n="lf4.desc">繁體中文、简体中文、English 即時切換；「啟動遊戲」頁內建 .js、模組資料夾與 .pak 安裝教程。</p>
+              </div>
+            </div>
+            <div class="lf-item">
+              <span class="lf-num">05</span>
+              <div>
+                <h3 data-i18n="lf5.title">原生檔案對話框與狀態提示</h3>
+                <p data-i18n="lf5.desc">選擇安裝資料夾與執行檔時使用目前語言的系統對話框；下載、安裝與工坊操作都有清楚的狀態提示。</p>
+              </div>
+            </div>
+          </div>
+          <div class="launcher-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="launcher.note">啟動器安裝程式為 Windows 桌面版；官網只介紹功能與模組，不在這裡提供執行檔下載。要用完整工坊與一鍵安裝，請開啟你電腦上的 GTA-TM Launcher。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GUIDE ============ -->
+    <section id="guide" class="layer-section">
+      <div class="guide-hero">
+        <span class="section-kicker" data-i18n="layer.guide.kicker">LAYER 04 · HOW TO DOWNLOAD</span>
+        <h2 data-i18n="layer.guide.title">下載指南</h2>
+        <p data-i18n="layer.guide.desc">官網下載與啟動器安裝的分工很簡單：小檔案直接下載，大檔案交給啟動器。</p>
+      </div>
+
+      <div class="guide-steps">
+        <article class="step-card" data-step="01">
+          <div class="step-top"><span class="step-badge">01</span><h3 data-i18n="g1.title">官網挑模組</h3></div>
+          <p data-i18n="g1.desc">在官方模組庫搜尋、分類，查看版本與說明。檔案 ≤ 8 KB 立即下載 .pak；超過 8 KB 會提示前往啟動器。</p>
+        </article>
+        <article class="step-card" data-step="02">
+          <div class="step-top"><span class="step-badge">02</span><h3 data-i18n="g2.title">啟動器一鍵安裝</h3></div>
+          <p data-i18n="g2.desc">開啟啟動器 →「模組工坊」→ 找到同一個模組，按「安裝」或「更新」；啟動器會下載並放進遊戲 mods 資料夾。</p>
+        </article>
+        <article class="step-card" data-step="03">
+          <div class="step-top"><span class="step-badge">03</span><h3 data-i18n="g3.title">進遊戲開關</h3></div>
+          <p data-i18n="g3.desc">進入遊戲主選單的「設定 → 模組」開啟或關閉模組，重新啟動遊戲後生效。</p>
+        </article>
+      </div>
+
+      <div class="guide-bottom-grid">
+        <div class="panel limit-card">
+          <span class="section-kicker" data-i18n="limit.kicker">DOWNLOAD LIMIT · 8 KB</span>
+          <h3 data-i18n="limit.title">下載上限怎麼算？</h3>
+          <p data-i18n="limit.body">官網直接下載上限推薦設為 8 KB（8192 位元組）：目前 13 個官方模組中，7 個趣味玩法與畫質模組可直接下載；其餘 6 個（5 個任務模組＋蜘蛛俠）點擊下載時會跳出「檔案過大，請前往啟動器下載」提示。</p>
+          <div class="limit-gauge">
+            <div class="gauge-track"></div>
+            <div class="gauge-labels">
+              <span data-i18n="limit.scale0">0 KB</span>
+              <span data-i18n="limit.scale1">8 KB 官網上限</span>
+              <span data-i18n="limit.scale2">啟動器下載</span>
+            </div>
+          </div>
+          <p class="limit-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 20h18.4z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="limit.note">官網不會提供超過上限的檔案下載；請改用啟動器官方模組工坊安裝，確保取得正確版本與更新。</span>
+          </p>
+        </div>
+        <div class="panel manual-card">
+          <span class="section-kicker" data-i18n="manual.kicker">MANUAL INSTALL</span>
+          <h3 data-i18n="manual.title">手動安裝也支援</h3>
+          <p data-i18n="manual.desc">官網下載的 .pak 與 .zip 可直接放進遊戲資料夾的 mods 目錄，啟動遊戲時會自動解壓載入；啟動器工坊安裝只是更方便的選擇。</p>
+          <div class="manual-tags">
+            <span class="pill accent">.pak</span>
+            <span class="pill">.zip</span>
+            <span class="pill">mods/</span>
+            <span class="pill good" data-i18n="manual.tag">免改原版檔案</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="disclaimer" data-i18n="footer.disclaimer">本網站為同人遊戲《Grand Theft Auto: Twisted Mayhem》（GTA: 扭曲的混亂）的同人介紹網站。本作與 Rockstar Games、Take-Two Interactive 及 GTA 官方系列無關，僅供非商業同人交流。</div>
+      <div class="copy">© 2026 GTA: TWISTED MAYHEM · <span data-i18n="brand.sub">官方網站</span></div>
+    </footer>
+  </main>
+</div>
+
+<!-- ================= Oversize modal ================= -->
+<div class="modal-backdrop hidden" id="modModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 20h18.4z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg>
+    </div>
+    <span class="section-kicker" data-i18n="oversize.kicker">DOWNLOAD LIMIT</span>
+    <h3 id="modalTitle" data-i18n="oversize.title">檔案過大</h3>
+    <p class="modal-desc" id="modalBody"></p>
+    <div class="modal-callout" id="modalCallout" data-i18n="oversize.callout">檔案過大，請前往啟動器下載</div>
+    <p class="modal-steps" id="modalSteps"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modalClose" type="button" data-i18n="oversize.close">關閉</button>
+      <button class="btn primary" id="modalGoLauncher" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 2.3 4.8 5.5 4.8 9.2L18 15l-3 3-2-.4a10 10 0 0 1-2 0L9 18l-3-3 1.2-2.8C7.2 8.5 8.8 5.3 12 3z"/><circle cx="12" cy="9.5" r="1.6"/></svg>
+        <span data-i18n="oversize.goLauncher">前往啟動器介紹</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Toast ================= -->
+<div class="toast hidden" id="toast" role="status" aria-live="polite">
+  <svg id="toastIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.4 4.5L19 7.5"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+const MODS = [{"id":"nanyang-bounties","name":{"zh-Hant":"南洋懸賞令","zh-Hans":"南洋悬赏令","en":"Nanyang Bounty Board"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"missions","format":"pak","file":"packages/nanyang-bounties-1.0.0.pak","size":16883,"fileName":"nanyang-bounties-1.0.0.pak","summary":{"zh-Hant":"三張懸賞令，三場硬仗：鐵拳、毒蛇與教父，個個帶保鏢，賞金最高 $5,000。","zh-Hans":"三张悬赏令，三场硬仗：铁拳、毒蛇与教父，个个带保镖，赏金最高 $5,000。","en":"Three bounty contracts, three hard fights: Iron Fist, Viper and the Godfather, each with bodyguards and up to a $5,000 payout."},"description":{"zh-Hant":"在官方模組委託中心（F7）接取三張南洋懸賞令：碼頭倉庫的「鐵拳」、北巷的「毒蛇」、拍賣行後巷的「教父」。每個目標都有專屬保鏢與頭目血條，靠近後才會現身，完成即領現金，可重複挑戰刷賞金。","zh-Hans":"在官方模组委托中心（F7）接取三张南洋悬赏令：码头仓库的“铁拳”、北巷的“毒蛇”、拍卖行后巷的“教父”。每个目标都有专属保镖与头目血条，靠近后才会现身，完成即领现金，可重复挑战刷赏金。","en":"Pick up three bounty contracts from the Official Mod Mission Hub (F7): Iron Fist at the dock warehouse, Viper in the north alley, and the Godfather in the auction back alley. Each target arrives with bodyguards and a boss health bar, appears when you get close, and pays cash on completion. Replay as often as you like."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"a79bbb32bcde6f7bb350b1b03358c9192080db1a1553f68f99e5a7d3626287b2"},{"id":"midnight-heist","name":{"zh-Hant":"午夜金庫大劫案","zh-Hans":"午夜金库大劫案","en":"Midnight Vault Heist"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"missions","format":"pak","file":"packages/midnight-heist-1.0.0.pak","size":18368,"fileName":"midnight-heist-1.0.0.pak","summary":{"zh-Hant":"踩點、破解鎮政廳金庫、帶錢跑路甩掉通緝，最後回頭收拾黑吃黑的帳房先生。","zh-Hans":"踩点、破解镇政厅金库、带钱跑路甩掉通缉，最后回头收拾黑吃黑的账房先生。","en":"Case the town, crack the Town Hall vault, outrun the heat with the cash, then settle the score with a crooked accountant."},"description":{"zh-Hant":"三階段委託：先跑三處暗號踩點（潮汐酒吧後巷、拍賣行貨運通道、鎮政廳側門）；接著在鎮政廳側門按住 E 破解金庫，拿錢後通緝升到三星並出現兩名保安，跑到東碼頭避風頭清掉警星；最後去拍賣行後巷修理黑吃黑的「帳房先生」，奪回帳本再領 $6,000。","zh-Hans":"三阶段委托：先跑三处暗号踩点（潮汐酒吧后巷、拍卖行货运通道、镇政厅侧门）；接着在镇政厅侧门按住 E 破解金库，拿钱后通缉升到三星并出现两名保安，跑到东码头避风头清掉警星；最后去拍卖行后巷修理黑吃黑的“账房先生”，夺回账本再领 $6,000。","en":"A three-stage contract: check three dead drops (Tide bar alley, auction freight lane, Town Hall side door); hold E at the Town Hall side door to crack the vault, grab the cash, then shake a 3-star wanted level and two guards by reaching the east docks clean; finally take down the crooked accountant in the auction back alley and recover the ledger for $6,000."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"7f8c3c46549590bdf4ad57f414c16e2fcb2bccd9404a4031b20cb2c3fa77f5b0"},{"id":"street-racing","name":{"zh-Hant":"克頓街頭狂飆","zh-Hans":"克顿街头狂飙","en":"Croydon Street Racing"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"missions","format":"pak","file":"packages/street-racing-1.0.0.pak","size":17150,"fileName":"street-racing-1.0.0.pak","summary":{"zh-Hant":"三條街頭賽道任你飆：環鎮大圈、碼頭衝刺、全城折返，限時完賽獎金加碼。","zh-Hans":"三条街头赛道任你飙：环镇大圈、码头冲刺、全城折返，限时完赛奖金加码。","en":"Three street circuits to tear up: Town Loop, Docks Sprint and City Slalom — beat the clock for bonus cash."},"description":{"zh-Hant":"在委託中心接賽後自動傳送到起點並生成一輛跑車，坐上車才開始計時。三條賽道：環鎮大圈（84 秒、獎金 $2,400）、碼頭衝刺（44 秒、獎金 $1,800）、全城折返（88 秒、獎金 $2,800）；每個檢查點都有黃色光柱與導航線，提前完賽每剩 1 秒再加獎金。第六章皮卡爾島期間不開放街頭賽。","zh-Hans":"在委托中心接赛后自动传送到起点并生成一辆跑车，坐上车才开始计时。三条赛道：环镇大圈（84 秒、奖金 $2,400）、码头冲刺（44 秒、奖金 $1,800）、全城折返（88 秒、奖金 $2,800）；每个检查点都有黄色光柱与导航线，提前完赛每剩 1 秒再加奖金。第六章皮卡尔岛期间不开放街头赛。","en":"Accepting a race teleports you to the start line and spawns a sports car; the clock starts when you get in. Three circuits: Town Loop (84s, $2,400), Docks Sprint (44s, $1,800), City Slalom (88s, $2,800). Each checkpoint has an amber beacon and route guidance, and every second left on the clock adds bonus cash. Unavailable on Picard Island during Chapter 6."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"defc9d3fabe59aaa435cf45bce54bcac8b19d540f16f7918fa938d5ce0d93ab2"},{"id":"zombie-siege","name":{"zh-Hant":"黑潮屍潮","zh-Hans":"黑潮尸潮","en":"Black Tide Outbreak"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"missions","format":"pak","file":"packages/zombie-siege-1.0.0.pak","size":18284,"fileName":"zombie-siege-1.0.0.pak","summary":{"zh-Hant":"碼頭、拍賣行、拍賣行後巷三場屍潮防守戰，打退一波波感染者，最後還有 900 血屍王。","zh-Hans":"码头、拍卖行、拍卖行后巷三场尸潮防守战，打退一波波感染者，最后还有 900 血尸王。","en":"Three outbreak survival contracts at the docks, auction house and back alley — waves of infected, capped by a 900 HP Outbreak King."},"description":{"zh-Hant":"三場屍潮委託：碼頭 3 波（$3,400）、拍賣行 3 波（$4,800）、拍賣行後巷 4 波加 900 血屍王（$7,800）。敵人被「黑潮」感染後只會近戰撲咬、不會開槍，每波之間會替你回 15 點生命，清完最後一波領大獎。屍群會隨波數變壯，屍王體型更大並帶著紅色警告圈。","zh-Hans":"三场尸潮委托：码头 3 波（$3,400）、拍卖行 3 波（$4,800）、拍卖行后巷 4 波加 900 血尸王（$7,800）。敌人被“黑潮”感染后只会近战扑咬、不会开枪，每波之间会替你回 15 点生命，清完最后一波领大奖。尸群会随波数变壮，尸王体型更大并带着红色警告圈。","en":"Three outbreak contracts: Docks 3 waves ($3,400), Auction House 3 waves ($4,800), and Auction Back Alley 4 waves plus a 900 HP Outbreak King ($7,800). Infected enemies only lunge and bite in melee and never shoot; you recover 15 HP between waves. Later waves are tougher, and the King is larger with a red warning ring."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"523696be87ebc5cca885b5502729b081ef8b23c2a9b3bfdd4bd15837f914485e"},{"id":"demolition-crew","name":{"zh-Hant":"爆破狂人","zh-Hans":"爆破狂人","en":"Demolition Crew"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"missions","format":"pak","file":"packages/demolition-crew-1.0.0.pak","size":18085,"fileName":"demolition-crew-1.0.0.pak","summary":{"zh-Hant":"拿著炸藥在鎮上到處安裝，點火後在倒數時間內逃離引爆區，還有黑潮幫守衛出來阻撓。","zh-Hans":"拿着炸药在镇上到处安装，点火后在倒数时间内逃离引爆区，还有黑潮帮守卫出来阻挠。","en":"Plant charges all over town, light the fuse, clear the blast zone before the clock runs out — and deal with Black Tide guards."},"description":{"zh-Hant":"三張拆除委託：碼頭倉庫 3 枚炸藥（$2,200）、北後巷 4 枚（$3,400）、全城精華區 5 枚（$5,200）。進入光柱按住 E 安裝，全部裝好後引信點燃，倒數歸零會連環大爆炸；北後巷每裝 2 枚、全城區每裝 1 枚或 3 枚都會引來黑潮幫守衛。炸藥有衝擊波與震動，離太近會被波及，點火後至少遠離爆破點 20 公尺。","zh-Hans":"三张拆除委托：码头仓库 3 枚炸药（$2,200）、北后巷 4 枚（$3,400）、全城精华区 5 枚（$5,200）。进入光柱按住 E 安装，全部装好后引信点燃，倒数归零会连环大爆炸；北后巷每装 2 枚、全城区每装 1 枚或 3 枚都会引来黑潮帮守卫。炸药有冲击波与震动，离太近会被波及，点火后至少远离爆破点 20 米。","en":"Three demolition contracts: Docks 3 charges ($2,200), North Alley 4 charges ($3,400) and City Core 5 charges ($5,200). Hold E in the beacon to plant each charge; once all are placed the fuses light and blow in sequence. Black Tide guards show up at set milestones. Blasts have shockwaves and shake — keep at least 20m clear once the fuses are lit."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"260c635d22b3e62c2dd478c53c2b5b20179540fd0a7dbbe6d930246c6e89754a"},{"id":"super-powers","name":{"zh-Hant":"超能覺醒","zh-Hans":"超能觉醒","en":"Awakened Powers"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"fun","format":"pak","file":"packages/super-powers-1.0.0.pak","size":5382,"fileName":"super-powers-1.0.0.pak","summary":{"zh-Hant":"Z 雷霆震擊範圍清場、X 反重力超級跳、C 納米修復回血回甲，三個技能都有冷卻顯示。","zh-Hans":"Z 雷霆震击范围清场、X 反重力超级跳、C 纳米修复回血回甲，三个技能都有冷却显示。","en":"Z Thunder Storm clears a 14m area, X anti-gravity super jump, C Nanite Repair heals and restores armor — all with cooldown HUD."},"description":{"zh-Hant":"不用進選單，遊戲中直接按：Z 釋放雷霆震擊，14 公尺內敵人受 180 傷害並消掉一顆通緝星，冷卻 6 秒；X 反重力超級跳，一口氣跳超高，冷卻 1.5 秒；C 納米修復，生命 +60、護甲 +40，冷卻 18 秒。HUD 左側有技能列會即時顯示三個技能的冷卻狀態。","zh-Hans":"不用进菜单，游戏中直接按：Z 释放雷霆震击，14 米内敌人受 180 伤害并消掉一颗通缉星，冷却 6 秒；X 反重力超级跳，一口气跳超高，冷却 1.5 秒；C 纳米修复，生命 +60、护甲 +40，冷却 18 秒。HUD 左侧有技能列会实时显示三个技能的冷却状态。","en":"No menus needed — use abilities straight from gameplay: Z casts Thunder Storm, dealing 180 damage to enemies within 14m and removing one wanted star (6s cooldown); X launches an anti-gravity super jump (1.5s cooldown); C triggers Nanite Repair for +60 HP and +40 armor (18s cooldown). A HUD row shows all three cooldowns live."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"310422999950474ece9f36cb173c0c9a58655ce880132c1222997162e986a7d4","downloadBase64":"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"},{"id":"chaos-city","name":{"zh-Hant":"混亂都市","zh-Hans":"混乱都市","en":"Chaos City"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"fun","format":"pak","file":"packages/chaos-city-1.0.0.pak","size":7417,"fileName":"chaos-city-1.0.0.pak","summary":{"zh-Hant":"每 16～26 秒隨機發生都市混亂：金幣空投、隕石天降、黑潮幫突擊隊，F6 可開關。","zh-Hans":"每 16～26 秒随机发生都市混乱：金币空投、陨石天降、黑潮帮突击队，F6 可开关。","en":"A random city event every 16–26 seconds: supply drops, meteor strikes and Black Tide hit squads. Press F6 to toggle."},"description":{"zh-Hant":"開啟後每隔一段時間隨機觸發事件：金色光柱空投補給（限時 60 秒內拾取，隨機獲得 $1,500、補滿生命護甲彈藥或一輛跑車）、紅色警示圈隕石天降（2.8 秒預警後範圍爆炸，會傷到玩家也會炸倒敵人）、黑潮幫 3～4 人突擊隊。F6 一鍵開關，HUD 左側顯示開關狀態與下次事件倒數。室內場景會自動暫停觸發。","zh-Hans":"开启后每隔一段时间随机触发事件：金色光柱空投补给（限时 60 秒内拾取，随机获得 $1,500、补满生命护甲弹药或一辆跑车）、红色警示圈陨石天降（2.8 秒预警后范围爆炸，会伤到玩家也会炸倒敌人）、黑潮帮 3～4 人突击队。F6 一键开关，HUD 左侧显示开关状态与下次事件倒数。室内场景会自动暂停触发。","en":"While enabled, random events fire on a 16–26s timer: a gold-beacon supply drop (grab within 60s for $1,500, a full health/armor/ammo refill, or a free sports car), a meteor strike marked by a pulsing red ring with a 2.8s warning (hurts enemies and nearby players), or a 3–4 man Black Tide hit squad. F6 toggles it on/off; the HUD shows status and the next-event countdown. Events pause indoors."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"605251fd47acf869df5ddec0e3fdcfea611f956ef96eaa2dd63a84e9f5a85817","downloadBase64":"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"},{"id":"bodyguard-squad","name":{"zh-Hant":"黑潮保鑣","zh-Hans":"黑潮保镖","en":"Black Tide Bodyguards"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"fun","format":"pak","file":"packages/bodyguard-squad-1.0.0.pak","size":5664,"fileName":"bodyguard-squad-1.0.0.pak","summary":{"zh-Hant":"兩名持槍保鑣「阿虎」「阿豹」全程跟隨，自動射擊 26 公尺內的敵人，H 鍵切換跟隨或待命。","zh-Hans":"两名持枪保镖“阿虎”“阿豹”全程跟随，自动射击 26 米内的敌人，H 键切换跟随或待命。","en":"Two armed bodyguards, Tiger and Leopard, follow you and auto-fire on enemies within 26m. Press H to switch follow/hold."},"description":{"zh-Hant":"進入遊戲後自動生成兩名持槍保鑣跟在你身後，你開車時他們會快速跟上（距離超過 10 公尺會直接出現在車旁）。附近 26 公尺內有敵人時自動開火，每發約 17～23 傷害，擊倒敵人照樣算你的賞金與擊殺。按 H 可切換「跟隨 / 待命」。室內場景會自動迴避，不影響任務。","zh-Hans":"进入游戏后自动生成两名持枪保镖跟在你身后，你开车时他们会快速跟上（距离超过 10 米会直接出现在车旁）。附近 26 米内有敌人时自动开火，每发约 17～23 伤害，击倒敌人照样算你的赏金与击杀。按 H 可切换“跟随 / 待命”。室内场景会自动回避，不影响任务。","en":"Two armed bodyguards spawn behind you when you enter gameplay. While you drive they keep up and teleport beside the car if they fall more than 10m behind. They automatically fire at enemies within 26m for about 17–23 damage per shot, and their kills still pay you the bounty and count as your kills. Press H to switch between FOLLOW and HOLD. They stay out of interiors and never interfere with missions."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"4b702fdf215c821877859465d7151943c6987b331b3c4d1e878051366ee47d88","downloadBase64":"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"},{"id":"turbo-garage","name":{"zh-Hant":"極速車庫","zh-Hans":"极速车库","en":"Turbo Garage"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"fun","format":"pak","file":"packages/turbo-garage-1.0.0.pak","size":5816,"fileName":"turbo-garage-1.0.0.pak","summary":{"zh-Hant":"B 鍵切換六種車型、F8 直接召喚到面前，開車按住 Shift 噴氮氣直衝 46 速度上限。","zh-Hans":"B 键切换六种车型、F8 直接召唤到面前，开车按住 Shift 喷氮气直冲 46 速度上限。","en":"B cycles six vehicle models, F8 summons the selected car in front of you, and holding Shift while driving fires nitro up to speed 46."},"description":{"zh-Hant":"按 B 在跑車、豪華 SUV、皮卡、廂型車、計程車、掀背車之間切換，HUD 左側會顯示目前車型；按 F8 在面前安全位置召喚所選車輛（最多保留 6 輛，舊車自動清除）。開車時按住 Shift（加 W 更順）噴射氮氣，車尾會出現藍色火焰，最高時速拉到 46，仍然有完整碰撞判定。","zh-Hans":"按 B 在跑车、豪华 SUV、皮卡、厢型车、出租车、掀背车之间切换，HUD 左侧会显示目前车型；按 F8 在面前安全位置召唤所选车辆（最多保留 6 辆，旧车自动清除）。开车时按住 Shift（加 W 更顺）喷射氮气，车尾会出现蓝色火焰，最高时速拉到 46，仍然有完整碰撞判定。","en":"Press B to cycle between Sports Coupe, Luxury SUV, Pickup, Van, Taxi and Hatchback — the HUD shows the current model. Press F8 to summon the selected vehicle at a safe spot in front of you (up to 6 kept; oldest cleared). Hold Shift while driving (best with W) to fire blue nitro flames and push top speed to 46, with full collision checks still active."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"b8deee92c185776b3a171be1f0cc70b58e0c2c69eddd06fd50cc9c7a24950642","downloadBase64":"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"},{"id":"grapple-hero","name":{"zh-Hant":"鉤爪飛俠","zh-Hans":"钩爪飞侠","en":"Grapple Hero"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"fun","format":"pak","file":"packages/grapple-hero-1.0.0.pak","size":6410,"fileName":"grapple-hero-1.0.0.pak","summary":{"zh-Hant":"按 T 朝準星方向射出鉤爪，抓住 42 公尺內的建築並沿拋物線飛過去，冷卻 0.8 秒。","zh-Hans":"按 T 朝准星方向射出钩爪，抓住 42 米内的建筑并沿抛物线飞过去，冷却 0.8 秒。","en":"Press T to fire a grapple along your crosshair, latch onto buildings within 42m and zip across in a smooth arc. 0.8s cooldown."},"description":{"zh-Hant":"對準任何建築牆面或屋頂按 T，鉤爪會沿鏡頭準星射線找最近的碰撞體，找到安全落點後用 0.42～0.62 秒的拋物線把你拉過去，帶青色繩索、落點光環與著陸提示。沒有可抓目標、距離太近或落點被擋會有提示，冷卻 0.8 秒；室內與開車時無法使用。","zh-Hans":"对准任何建筑墙面或屋顶按 T，钩爪会沿镜头准星射线找最近的碰撞体，找到安全落点后用 0.42～0.62 秒的抛物线把你拉过去，带青色绳索、落点光环与着陆提示。没有可抓目标、距离太近或落点被挡会有提示，冷却 0.8 秒；室内与开车时无法使用。","en":"Aim at any wall or rooftop and press T. The grapple raycasts along the camera crosshair for the nearest collider, finds a safe landing spot, and pulls you across on a 0.42–0.62s arc with a cyan rope and impact ring. You get feedback if there is no target, the wall is too close or the landing is blocked. 0.8s cooldown; unavailable indoors or in a vehicle."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"92f171565179795d4c3c1a0c8eb5f522b48b7f356c228c852f840a22f584303d","downloadBase64":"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"},{"id":"spiderman","name":{"zh-Hant":"蜘蛛俠","zh-Hans":"蜘蛛侠","en":"Spider-Man"},"author":"GTA-TM","version":"1.0.1","gameVersion":"1.1.0","category":"fun","format":"pak","file":"packages/spiderman-1.0.1.pak","size":15172,"fileName":"spiderman-1.0.1.pak","summary":{"zh-Hant":"武器店買蜘蛛發射器、裁縫鋪買蜘蛛戰衣，穿上後右鍵蛛絲飛盪、纏住敵人，直接化身蜘蛛俠。","zh-Hans":"武器店买蜘蛛发射器、裁缝铺买蜘蛛战衣，穿上后右键蛛丝飞荡、缠住敌人，直接化身蜘蛛侠。","en":"Buy the Web-Shooter at the armory and the Spider Suit at the tailor, then right-click to web-swing and web up enemies as Spider-Man."},"description":{"zh-Hant":"先到克頓武器店，切到新的「蜘蛛裝備」分頁，花 $350 買下「蜘蛛發射器」；接著去金剪刀裁縫舖，在任一主角頁面花 $480 買並穿上「蜘蛛戰衣 · 紅藍」。戰衣是紅藍配色，附全罩式紅色面罩、白色蛛眼、胸口與背後黑蜘蛛徽記。兩樣都具備後，遊戲中按滑鼠右鍵：對準敵人會射出蛛絲造成傷害並把對方纏住定身 3.2 秒（頭目 1.6 秒），對準牆面或屋頂則蛛絲飛盪，46 公尺內都能拉過去，沒有冷卻，落地後可以立刻再按右鍵繼續蕩。每次開新存檔，所有服裝與蜘蛛戰衣都會回到初始狀態，不會繼承舊存檔的衣服；舊存檔本身仍保留自己的服裝。","zh-Hans":"先到克顿武器店，切到新的“蜘蛛装备”分页，花 $350 买下“蜘蛛发射器”；接着去金剪刀裁缝铺，在任一主角页面花 $480 买并穿上“蜘蛛战衣 · 红蓝”。战衣是红蓝配色，附全罩式红色面罩、白色蛛眼、胸口与背后黑蜘蛛徽记。两样都具备后，游戏中按鼠标右键：对准敌人会射出蛛丝造成伤害并把对方缠住定身 3.2 秒（头目 1.6 秒），对准墙面或屋顶则蛛丝飞荡，46 米内都能拉过去，没有冷却，落地后可以立刻再按右键继续荡。每次开新存档，所有服装与蜘蛛战衣都会回到初始状态，不会继承旧存档的衣服；旧存档本身仍保留自己的服装。","en":"Head to Croydon Armory and open the new Spider Gear tab to buy the Spider Web-Shooter for $350. Then visit Golden Scissors Tailor and buy the Spider Suit · Red & Blue for $480 on any hero page. The suit has red-and-blue colors, a full red mask, white web lenses and a black spider emblem on the chest and back. Once you own both, right-click in game: aiming at an enemy fires a web shot for 28 damage and cocoons them for 3.2s (1.6s on bosses); aiming at a wall or rooftop web-swings you up to 46m with no cooldown — press right-click again right after landing to keep swinging. Every new save starts with fresh default outfits and no inherited clothes or Spider Suit from old saves; existing saves keep their own outfits."},"changelog":{"zh-Hant":"1.0.1：刪除蛛絲飛盪冷卻，落地即可立刻再蕩；每個新存檔的服裝與蜘蛛戰衣從頭開始，不再繼承舊存檔衣服。","zh-Hans":"1.0.1：删除蛛丝飞荡冷却，落地即可立刻再荡；每个新存档的服装与蜘蛛战衣从头开始，不再继承旧存档衣服。","en":"1.0.1: Removed the web-swing cooldown so you can swing again right after landing; new saves now start with fresh default outfits and no inherited clothes or Spider Suit from old saves."},"sha256":"c83948269db4c652dbb82862a755ca0bdeeb0b35a06f631846e57ad1b6fe8e2d"},{"id":"gfx-ultra-filmic","name":{"zh-Hant":"原生畫質升級・Filmic Ultra","zh-Hans":"原生画质升级・Filmic Ultra","en":"Native Graphics Upgrade · Filmic Ultra"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"graphics","format":"pak","file":"packages/gfx-ultra-filmic-1.0.0.pak","size":3014,"fileName":"gfx-ultra-filmic-1.0.0.pak","summary":{"zh-Hant":"三層 HDR 泛光、FXAA、電影級調色與更強濕路反射的原生畫質補丁。","zh-Hans":"三层 HDR 泛光、FXAA、电影级调色与更强湿路反射的原生画质补丁。","en":"Native graphics patch with 3-layer HDR bloom, FXAA, cinematic color grading, and stronger wet-road reflections."},"description":{"zh-Hant":"第一次安裝時會把原生畫質預設拉到「極端」；之後在遊戲設定裡調過的畫質、光影、陰影與後處理開關都會記住，補丁不會強制覆蓋。內含三層 HDR 泛光、電影級鏡頭光斑、FXAA 抗鋸齒、輕微色散、S 曲線對比、分離色調、更強的 SSAO 環境光遮蔽與濕路反射。","zh-Hans":"第一次安装时会把原生画质默认拉到“极端”；之后在游戏设置里调过的画质、光影、阴影和后处理开关都会记住，补丁不会强制覆盖。内含三层 HDR 泛光、电影级镜头光斑、FXAA 抗锯齿、轻微色散、S 曲线对比、分离色调、更强的 SSAO 环境光遮蔽与湿路反射。","en":"On first install, native graphics defaults are raised to Extreme. Any graphics, lighting, shadow, or post-processing changes you make in game settings are remembered afterwards. Includes 3-layer HDR bloom, cinematic lens flare, FXAA, subtle chromatic aberration, S-curve contrast, split toning, stronger SSAO, and wet-road reflections."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。","zh-Hans":"1.0.0：首次上架官方模组工坊，支持一键安装与卸载。","en":"1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."},"sha256":"0ccf5f969d2957be175edfb1fd32a59b0065d33daaea5dafc3e579fc27bdc4f4","downloadBase64":"UEsDBBQAAAAIAAVynl27lTufrgYAAHUQAAAHAAAAbWFpbi5qc61XW3MTRxZ+9684fvFoQAySIzuOFBXlsLZDrV0bsCBOORTVaFpSV2a6lZ4eYRd2lQyu2PiC2WATY0gRkkqKghAcklRMrLD/ZfGMNE/+C1tzkTS6ePFe9KLuPpf+zndOn+45fQLGMsOnMhMwxlGxQLIGfIREtgD/LG/CKNF0koWLmuCoBwDs1XtO+WVgcOpjQlV2zfhUZ6oB1us1Z2ndvrdrbT2yVrechRV7+aW1/ou18aK6+cjeWn5TvuG6cMr3rfJq7buHB3sLB3vr9uarg/39gz8DA/uPO9VvK4eVNWvjqfXwie/Lvn/DXlmpbj2r/fLU+eZO7cnz2vKS9Xqtdn+reucLa+OmvbVnr96ylnftF5vW7Ufufg9+dZ5tH+yV7aebb8o34MTpnkjOpFlBGIWIDNd7ACTTwGAITrJCSvX0ADQUCsiYRCWsXiIqZpNYCELzRmAFIPgsXAeOhckp9PZGrnk0KBrLIm1SMI7yGPr6IDxX8licE1iPSHmB3r1Scv1eKcUlWU7BPGQ9viNYbrrNIc3AKZjvAZhvgYaKRW22OyRvBEByEBGzRcxycP7i8Pi5zCfQm06DZFIV5wjFquSiq4uaw+nE5bo799dcVa5qjOmQhrjSP5jqpmAgvahhA9Iw1F1eQDnhiuNK7CgFXvR3SNQV5jvjGT839mHmyvjIpZHxyW5BheXhWMLr04nLkA7JAAyTJqFfeW8wCgWskyTElIFEFJB+lWAq3Gn/QBRyRNPc8WAsGrYtIJVdS0Ii5pprJF8QRhKGooBniswwOU66MQ9GATFvFIWshjgRs57beMPT/L+Jemx0qluwY6NT4RjHRqf8RGUKHBsFpqmQhpjybihjDZW/Uow9aZPtkPRj7IUBaZiOKYP9URd3f9QNfehyq3puBiFIg+AmbhWUyFWOaDbYJN5mpSHuS94ZapUginTG3Sbki99pFRtnTV4KLNuAG0WNiAyjrjSuxAdapSoRBcxb669O9OkT4Pxwz/7xsfX9V9XNJ4eVZWt3p7r42Pr9pbX40nq+Xd1ZrD15bv20c1i5Zd9ab3SioON8/1v12YvDyoODV6vW6zVrd8VZWvf1na+/tb/+R3Vn0bm36nz1sLa85Czs2XeX3GbUkWSvJXRLsy/o64PeI7pSuAg8ZeVzSEOIH39R4Jnz3da9mj1a0pFeX+bX/RHCIjPa7Xy2W1pdIMkyajANK9cQpxFpun4JeXfQ5dZ2BzlENKwmpShg2ffc2SCFSfFHzBAXKckxrr+1R/pg23ifm4NeT1AfKPoooUhrnytmsIscNO56vCXEwYQ0dNNNhUCYinmJ5CkWAssQmiglpJnB8RlsMxjjiFBP2xuFVGPxdt2zw57i2eGwViz+Xuq/zEc7u8dOyQQSmBOkvTUfRha7p7hLQnzJ3BwEmpkPL4yMtGt2S0QBGRk8A+nGHpmRrh01MzIVxAA+DEVwVMLcwKG3AwufNxd3L/PQMYUYE9gotAPwIejIa6jDnKNZhRjef4QpesCKDGegOYMkTDdnoZ6bYxwirjviJjIFBN73PCsapnlRSAE5eTIML9gb0p7WNAm5CrDrHnY9wD4pEFURV+vJkt1qEISGj7hvGFDa1wcRXdFR0UtDZmRKQUaxgDTv4OgKZ2a+QLFhTHRqXGhpXHW/ukIZ15E2mUWa94pqWVAMLOTOpUhMSQy6F1RisJE//xeC4JX+UKJdjmlpAhXPUYGpQcRsx53pa1GMVeNiUUUCd/S84NB00DR/XMpyKItUr7C7rX/ASfazDq66AZ9AoqDoaCbSKZybc9kZ8C7xRBtHobPXQpd7PqipX8VcktuI9HciNBJadn0PDcn/b+ZOn4Da/opd+eJNeaF6e7/65c035QVn6e/Wzz8eVnbsjTvOs21rY93aXbQqv1t//HBYWav9dNfZv2lvbzgP79buv7LKX1p//mw/+NXevu08ftG8fZs1106X2xsareH41BMaiSuxgehxM9Evy93Dro/m5f+lTzda7rGaNKNjSMcXMFJnGy267WPDN+28YJvroS7vL9ZRaizfCTL8dQkoK0gJJ+HztAQn3/IsOtN46CRBOiPJcDIgRfKf4Of/Ax/B+8d35KH2eOkSulsrKsuaOqZC4S5Rk8Ira9ezxpBKaF6qU9dQRKo6UsJUjBNDYIp5RPrL3ybOMrcgxDhDKlalaOtuAQiA4MOy00NeP5VHOj7lgZCi4dx5xkcauiilaDPpjUwbWGSIjpkpOj6Tvdx6n7ztnHQrhWatXpHhevDsi0LMD0pO9czLETn1L1BLAwQUAAAACACdap5d5yD/FTkBAABvAQAACAAAAG1vZC5qc29uTZBLSwJRGIb3/orDrFPGrTshrE2bMgiixaTHOjFeODNGEsFYmo5lFmSLmYUWBaGI1zDQ8MeczmVW/YU4My1affB8z8t3OQ8BoKC0EgPKUeYsXNRNrIUzSM+ilLImezktC2WX3nX4Y4e3+2Lao80anznkapHwRbArU4F+CrGB8jmZiEbUiBpQrWge57GEG8l4OLkV0DQ0UhgVzD+fNRr/h3jde/E+YDc2rY+IdcvePnh/SKzmz9L5/rTp+BVsrm8DNnVp1SZWObEXjxOr7LkL+jXmMwfsAOZO+NwRvZWwJ8Qq0/q1574IeyJ6K2m2nr3ugFZt9vQg6jXmzuhyzp0KW7XFfEhbTTqqEOsyWBXmtEMdyjeZuAh9VMAoj5FZUmIgqqo+ymrIv0TWyIkRRA2zpENDiYH9g9DFL1BLAwQUAAAACAA6cp5dTD7mE7MCAACdAwAACgAAAFJFQURNRS50eHR9kktPE1EUx/fzKW7ctwTiwrgjMeDGaASjCzYVakB5hWJ0eafPefKyU2A6CqVYaimlD6ADvYUPM3PuYzVfwQxjogt1c3Nzc87/f87//ianx2PTzxCzTnmvwauO78oBsWHjgBUPokcwC+zC9jKDiYXFpYVZ9GpxfS0hSaxYpz0rIIp/YwjZ9V0cEMN3TV6TIfcDsO67mF/2qV4SuAsbg4CoAbGl0TiimkatC8C6h43Je/vY5FpidX5hNvUisT4772GT9wq0tA/Ht1E7+lX2emF5buVTamZpZS41I43FEVVKVNP+oRNfTXzwsPk/CYllr+DWgJYBubrYdURJFbJGlW5AlKghnvycDIgKeVMUTFpqg3UAuuXhtCRFaUHuBFrX4WoxxJpN38W0WYGWyqtfA6JA26ZOgzoqZLtwtsfrZ9CyA6LS/XRAjChgcbjF62fUyVBdBaXtYYN+v2Sn5x42pRjyr/VwQqceDeZhIxIJU6pWeONOyBvMzkZSHpYhp8Kw42FZ7LejC9wafN9iW3lR0sMdM0PqZHh9zx9uBsSItvBdkzoZIH1Qrngtz7/oobWrQucYPX3yEtFeGXJqQJTRkTEPy6MjD+/PR4ifVOm3LbipBUTlSkGUBzDssAtbbFbE4RnkVFralmJo4s34OKLartBdMdzxsMyJBbctrnapVfWwPIVoucv6NrRNel7kSgGUvCgfcbXLG3dSDNHyBZA+s7Noamr8OWI7bTjKQE4VcosXh1wp0DuL989h04R2VoohPtAoyXtYZhsDtpMJ4yhsQ6cZFYB2CKQvSVBL+0MLZIcV69EPUk1DIRqIVyuh29+4Qr/pVEoopAyxkwG/bAfE+BMSMHuweR6iEgtBBaceSsffp1aWQ/nQ6kFyOfF2MTn34DFaX/uYRLR4TZUt9C6xmEp6OP0TUEsBAhQAFAAAAAgABXKeXbuVO5+uBgAAdRAAAAcAAAAAAAAAAAAAAAAAAAAAAG1haW4uanNQSwECFAAUAAAACACdap5d5yD/FTkBAABvAQAACAAAAAAAAAAAAAAAAADTBgAAbW9kLmpzb25QSwECFAAUAAAACAA6cp5dTD7mE7MCAACdAwAACgAAAAAAAAAAAAAAAAAyCAAAUkVBRE1FLnR4dFBLBQYAAAAAAwADAKMAAAANCwAAAAA="},{"id":"example_mod","name":{"zh-Hant":"範例模組 Example Mod","zh-Hans":"示例模组 Example Mod","en":"Example Mod"},"author":"GTA-TM","version":"1.0.0","gameVersion":"1.1.0","category":"example","format":"pak","file":"packages/example_mod-1.0.0.pak","size":642,"fileName":"example_mod-1.0.0.pak","summary":{"zh-Hant":"無害的官方範例模組，只在主控台輸出載入與遊戲就緒訊息。","zh-Hans":"无害的官方示例模组，只在控制台输出加载与游戏就绪消息。","en":"A harmless official sample mod that only logs load and game-ready messages to the console."},"description":{"zh-Hant":"用來測試模組工坊安裝流程與遊戲「設定 → 模組」開關。載入後會在 console 印出 [ExampleMod] 訊息，不會修改存檔或遊戲資料。","zh-Hans":"用来测试模组工坊安装流程与游戏“设置 → 模组”开关。加载后会在 console 输出 [ExampleMod] 消息，不会修改存档或游戏数据。","en":"Use this to test the workshop install flow and the in-game Settings → Mods switch. It prints [ExampleMod] messages to the console and does not modify saves or game data."},"changelog":{"zh-Hant":"1.0.0：首次上架官方模組工坊，作為安裝與開關測試用的範例。","zh-Hans":"1.0.0：首次上架官方模组工坊，作为安装与开关测试用的示例。","en":"1.0.0: First release in the Official Mod Workshop as an install and toggle test sample."},"sha256":"5fefe6710383cd5d73ccce359d1f84e22fa666778ce68b9674df6f3b3f879dbf","downloadBase64":"UEsDBBQAAAAIAG1jnl1E3JvUpgAAAAABAAAHAAAAbWFpbi5qc33OwQqCQBSF4b1Pcd3oDOg8QG4TNw0tolVE3Lw3GRhnRE2L8N1DoxYu2v6HA5+43V3ZG+9ASHgFAKV3nbesrK9EfMofWDeWtaczWI/EpEB76oBMu4kTGI0jP6pCX/R+e4AoWhVFppVZAN+MRPnArt+ZrmfHrYirOq2w5rRlpGecwNrzTzQfYTkqKPSxIewZcEBj8Wp59oWh+IE+u1w4k8yCSQqZvQFQSwMEFAAAAAgAbWOeXQAhk5YQAQAASwEAAAgAAABtb2QuanNvbk2PMUvDQBiG9/6Kj5s1xDWbgzh16y5nc+JJkgt3qSgiVA2kpEodVNB2sFhKKtIWotCK9s/Yu8TJvyCXVHD64HkfeN/vpAKAqI0sQOQIu75DdlxmozWNPewSHWSTcLloq6SfvYWwVVpQ/bMOCReUeVrcMEzDLCluBPuMa7hd21yvVUtqE1Hn1A9Wvuw8q96F7CVQZ55gDgF5NZXRe57E6mySPYRZ2JfjtOz/+eiqOFa3r7LZhn9bIU8jdXcvB4t8EOVPn7I1BZfZAtTjPOuOvy/D5Wyo4hiIh3cdYoO6mavWNQS8oftS2Zmo2Us+Gn41z8uVKxFZsIcdQQrmc8o4DY6RBWYBXEyLH/Q1DgSqnP4CUEsBAhQAFAAAAAgAbWOeXUTcm9SmAAAAAAEAAAcAAAAAAAAAAAAAAAAAAAAAAG1haW4uanNQSwECFAAUAAAACABtY55dACGTlhABAABLAQAACAAAAAAAAAAAAAAAAADLAAAAbW9kLmpzb25QSwUGAAAAAAIAAgBrAAAAAQIAAAAA"}];
+const DOWNLOAD_LIMIT_BYTES = 8 * 1024;
+const SHOTS = {
+  workshop: {
+    src: "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MlbDbSGiuoIEH7xH6sDchPOznCh",
+    altKey: "launcher.alt.workshop",
+    capKey: "launcher.cap.workshop",
+    title: "GTA-TM Launcher — Mod Workshop"
+  },
+  launch: {
+    src: "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XTChbBztlor2JgxlCJXcmKuynJh",
+    altKey: "launcher.alt.launch",
+    capKey: "launcher.cap.launch",
+    title: "GTA-TM Launcher — Launch Game"
+  }
+};
+
+const I18N = {
+  "zh-Hant": {
+    "site.title": "GTA: 扭曲的混亂 官方網站",
+    "brand.sub": "官方網站",
+    "nav.label": "導航",
+    "nav.home": "首頁", "nav.homeSub": "遊戲與官方網站",
+    "nav.features": "遊戲特色", "nav.featuresSub": "物理・AI・六章故事",
+    "nav.mods": "官方模組庫", "nav.modsSub": "13 個官方模組",
+    "nav.launcher": "啟動器", "nav.launcherSub": "下載・安裝・啟動・卸載",
+    "nav.guide": "下載指南", "nav.guideSub": "8 KB 上限與安裝流程",
+    "side.statusTitle": "官方網站已就緒", "side.statusSub": "官方模組庫 · 13 個模組",
+    "pages.home.title": "官方網站", "pages.home.sub": "遊戲介紹、官方模組與啟動器",
+    "pages.features.title": "遊戲特色", "pages.features.sub": "原生物理、戰術 AI 與六章故事",
+    "pages.mods.title": "官方模組庫", "pages.mods.sub": "小檔案直接下載，大檔案到啟動器安裝",
+    "pages.launcher.title": "啟動器", "pages.launcher.sub": "下載、安裝、啟動、卸載一次搞定",
+    "pages.guide.title": "下載指南", "pages.guide.sub": "官網下載與啟動器安裝流程",
+    "hero.title": "扭曲的<em>混亂</em>",
+    "hero.desc": "六章完整同人動作史詩。從序章一路殺到第六章「山雨」，在街頭射擊、搶劫、飛車，帶著更聰明的敵人、原生布娃娃物理與官方模組工坊，寫下屬於你的結局。",
+    "hero.b1": "同人動作遊戲", "hero.b2": "六章完整版", "hero.b3": "五條結局", "hero.b4": "官方模組工坊",
+    "hero.ctaMods": "探索官方模組", "hero.ctaLauncher": "認識啟動器",
+    "hero.note": "官網直接下載上限 <strong>8 KB</strong>；超過上限會提示前往啟動器下載。",
+    "stats.chapters.label": "章主線劇情", "stats.chapters.sub": "序章 → 第六章「山雨」",
+    "stats.mods.label": "個官方模組", "stats.mods.sub": "任務・趣味・畫質・範例",
+    "stats.versions.label": "個遊戲版本", "stats.versions.sub": "最新版 1.1.0 + 舊版 v1.0.0",
+    "stats.languages.label": "種介面語言", "stats.languages.sub": "繁體中文・简体中文・English",
+    "layer.features.kicker": "LAYER 01 · GAME WORLD", "layer.features.title": "遊戲特色", "layer.features.desc": "原生引擎、完整劇情與官方模組，一套搞定。",
+    "f1.title": "原生布娃娃引擎", "f1.desc": "敵人、行人與玩家死亡時由多關節 Verlet 物理骨架倒地，具備重力、碰撞、關節限制與衝擊力；原生內建，不依賴模組。",
+    "f2.title": "更聰明的戰術 AI", "f2.desc": "敵人會判斷視線遮擋、側翼包抄、中距離走位、受擊找掩體、低血量撤退，還會分群保持間距與繞路。",
+    "f3.title": "六章主線與五條結局", "f3.desc": "從序章到第六章「山雨」，包含 6 位主角、皮卡爾島、摩根山居、成年傑克自由探索與五種結局分支。",
+    "f4.title": "存檔與作弊碼", "f4.desc": "支援自動存檔、手動多存檔位、SAV 匯出匯入；報紙分類廣告藏有 6 位數作弊碼，解鎖無敵、召喚車輛、全武器等效果。",
+    "f5.title": "官方模組工坊", "f5.desc": "13 個官方模組隨啟動器內建：5 個任務模組共 15 張可重複委託、6 個趣味玩法、畫質升級與範例模組。",
+    "f6.title": "啟動器整合體驗", "f6.desc": "Electron 桌面啟動器整合多版本下載、自動尋找 GTA-TM.exe、一鍵啟動、官方工坊與一鍵卸載，三語介面即時切換。",
+    "mods.banner.kicker": "OFFICIAL MOD WORKSHOP", "mods.banner.title": "官方模組庫",
+    "mods.banner.desc": "所有模組皆由 GTA-TM 自製。8 KB 以下的小檔案可直接從官網下載；超過 8 KB 的模組請到啟動器工坊一鍵安裝，版本與更新日誌都在那裡。",
+    "mods.banner.b1": "官方審核", "mods.banner.b2": "13 個官方模組", "mods.banner.b3": "檔案大小限制 8 KB",
+    "mods.catalog.kicker": "OFFICIAL CATALOG", "mods.catalog.title": "官方模組列表", "mods.status": "已就緒 · {count} 個模組",
+    "mods.rule.label": "官網下載規則",
+    "mods.rule.text": "檔案大小 ≤ 8 KB 可直接下載；超過 8 KB 會彈出提示「檔案過大，請前往啟動器下載」。",
+    "mods.searchPlaceholder": "搜尋模組名稱、作者或說明…",
+    "cat.all": "全部", "cat.missions": "任務模組", "cat.fun": "趣味玩法", "cat.graphics": "畫質升級", "cat.example": "範例",
+    "mods.empty": "找不到符合條件的模組。",
+    "mods.details": "說明與更新日誌", "mods.description": "模組說明", "mods.changelog": "更新日誌", "mods.compat": "相容遊戲 {version}",
+    "mods.format": "PAK", "mods.official": "官方審核", "mods.download": "下載模組", "mods.direct": "可直接下載", "mods.launcherOnly": "啟動器下載",
+    "mods.fileSize": "檔案 {size}", "mods.author": "作者 GTA-TM", "mods.sha": "SHA-256",
+    "mods.installHint": "官網下載的 .pak 可放進遊戲 mods 資料夾，或直接用啟動器工坊安裝。",
+    "mods.noChangelog": "首次發佈。",
+    "toast.downloaded": "已開始下載「{name}」。",
+    "oversize.kicker": "DOWNLOAD LIMIT", "oversize.title": "檔案過大",
+    "oversize.body": "「{name}」的檔案大小為 {size}，超過官網直接下載上限 {limit}。",
+    "oversize.callout": "檔案過大，請前往啟動器下載",
+    "oversize.steps": "開啟啟動器 → 進入「模組工坊」→ 找到「{name}」→ 按「安裝」。",
+    "oversize.close": "關閉", "oversize.goLauncher": "前往啟動器介紹",
+    "layer.launcher.kicker": "LAYER 03 · DESKTOP LAUNCHER", "layer.launcher.title": "比遊戲還順手的啟動器",
+    "layer.launcher.desc": "下載頁、版本卡片、官方工坊、模組安裝教程、一鍵啟動與一鍵卸載，全部收在同一套暖黑橘色調的桌面介面裡。官網跟它用同一套配色與分層風格，一眼就認得。",
+    "launcher.b2": "繁體中文・简体中文・English", "launcher.b3": "一鍵安裝／卸載", "launcher.b4": "離線模組工坊",
+    "launcher.tab.workshop": "模組工坊", "launcher.tab.launch": "啟動遊戲",
+    "launcher.cap.workshop": "官方模組工坊：13 個模組、搜尋、分類、一鍵安裝與卸載。",
+    "launcher.cap.launch": "啟動遊戲頁：設定 GTA-TM.exe、一鍵啟動、一鍵卸載遊戲。",
+    "launcher.alt.workshop": "GTA-TM Launcher 模組工坊畫面",
+    "launcher.alt.launch": "GTA-TM Launcher 啟動遊戲畫面，含一鍵卸載遊戲按鈕",
+    "lf1.title": "多版本下載與安裝", "lf1.desc": "下載頁可選最新版 1.1.0 或舊版 v1.0.0（第一次大型正式版，可直接跳關）；兩版路徑分開，下載進度、複製安裝包與無聲安裝全自動完成。",
+    "lf2.title": "官方模組工坊", "lf2.desc": "13 個官方模組一鍵安裝、更新與卸載；離線也能瀏覽目錄，其他模組設定不會被覆蓋。",
+    "lf3.title": "一鍵啟動與一鍵卸載", "lf3.desc": "儲存路徑後直接啟動 GTA-TM.exe；也能在啟動遊戲頁一鍵卸載遊戲，走官方卸載程式並清除殘留資料夾與設定。",
+    "lf4.title": "三語介面與模組安裝教程", "lf4.desc": "繁體中文、简体中文、English 即時切換；「啟動遊戲」頁內建 .js、模組資料夾與 .pak 安裝教程。",
+    "lf5.title": "原生檔案對話框與狀態提示", "lf5.desc": "選擇安裝資料夾與執行檔時使用目前語言的系統對話框；下載、安裝與工坊操作都有清楚的狀態提示。",
+    "launcher.note": "啟動器安裝程式為 Windows 桌面版；官網只介紹功能與模組，不在這裡提供執行檔下載。要用完整工坊與一鍵安裝，請開啟你電腦上的 GTA-TM Launcher。",
+    "layer.guide.kicker": "LAYER 04 · HOW TO DOWNLOAD", "layer.guide.title": "下載指南", "layer.guide.desc": "官網下載與啟動器安裝的分工很簡單：小檔案直接下載，大檔案交給啟動器。",
+    "g1.title": "官網挑模組", "g1.desc": "在官方模組庫搜尋、分類，查看版本與說明。檔案 ≤ 8 KB 立即下載 .pak；超過 8 KB 會提示前往啟動器。",
+    "g2.title": "啟動器一鍵安裝", "g2.desc": "開啟啟動器 →「模組工坊」→ 找到同一個模組，按「安裝」或「更新」；啟動器會下載並放進遊戲 mods 資料夾。",
+    "g3.title": "進遊戲開關", "g3.desc": "進入遊戲主選單的「設定 → 模組」開啟或關閉模組，重新啟動遊戲後生效。",
+    "limit.kicker": "DOWNLOAD LIMIT · 8 KB", "limit.title": "下載上限怎麼算？",
+    "limit.body": "官網直接下載上限推薦設為 8 KB（8192 位元組）：目前 13 個官方模組中，7 個趣味玩法與畫質模組可直接下載；其餘 6 個（5 個任務模組＋蜘蛛俠）點擊下載時會跳出「檔案過大，請前往啟動器下載」提示。",
+    "limit.scale0": "0 KB", "limit.scale1": "8 KB 官網上限", "limit.scale2": "啟動器下載",
+    "limit.note": "官網不會提供超過上限的檔案下載；請改用啟動器官方模組工坊安裝，確保取得正確版本與更新。",
+    "manual.kicker": "MANUAL INSTALL", "manual.title": "手動安裝也支援",
+    "manual.desc": "官網下載的 .pak 與 .zip 可直接放進遊戲資料夾的 mods 目錄，啟動遊戲時會自動解壓載入；啟動器工坊安裝只是更方便的選擇。",
+    "manual.tag": "免改原版檔案",
+    "footer.disclaimer": "本網站為同人遊戲《Grand Theft Auto: Twisted Mayhem》（GTA: 扭曲的混亂）的同人介紹網站。本作與 Rockstar Games、Take-Two Interactive 及 GTA 官方系列無關，僅供非商業同人交流。"
+  },
+  "zh-Hans": {
+    "site.title": "GTA: 扭曲的混乱 官方网站",
+    "brand.sub": "官方网站",
+    "nav.label": "导航",
+    "nav.home": "首页", "nav.homeSub": "游戏与官方网站",
+    "nav.features": "游戏特色", "nav.featuresSub": "物理・AI・六章故事",
+    "nav.mods": "官方模组库", "nav.modsSub": "13 个官方模组",
+    "nav.launcher": "启动器", "nav.launcherSub": "下载・安装・启动・卸载",
+    "nav.guide": "下载指南", "nav.guideSub": "8 KB 上限与安装流程",
+    "side.statusTitle": "官方网站已就绪", "side.statusSub": "官方模组库 · 13 个模组",
+    "pages.home.title": "官方网站", "pages.home.sub": "游戏介绍、官方模组与启动器",
+    "pages.features.title": "游戏特色", "pages.features.sub": "原生物理、战术 AI 与六章故事",
+    "pages.mods.title": "官方模组库", "pages.mods.sub": "小文件直接下载，大文件到启动器安装",
+    "pages.launcher.title": "启动器", "pages.launcher.sub": "下载、安装、启动、卸载一次搞定",
+    "pages.guide.title": "下载指南", "pages.guide.sub": "官网下载与启动器安装流程",
+    "hero.title": "扭曲的<em>混乱</em>",
+    "hero.desc": "六章完整同人动作史诗。从序章一路杀到第六章「山雨」，在街头射击、抢劫、飞车，带着更聪明的敌人、原生布娃娃物理与官方模组工坊，写下属于你的结局。",
+    "hero.b1": "同人动作游戏", "hero.b2": "六章完整版", "hero.b3": "五条结局", "hero.b4": "官方模组工坊",
+    "hero.ctaMods": "探索官方模组", "hero.ctaLauncher": "认识启动器",
+    "hero.note": "官网直接下载上限 <strong>8 KB</strong>；超过上限会提示前往启动器下载。",
+    "stats.chapters.label": "章主线剧情", "stats.chapters.sub": "序章 → 第六章「山雨」",
+    "stats.mods.label": "个官方模组", "stats.mods.sub": "任务・趣味・画质・范例",
+    "stats.versions.label": "个游戏版本", "stats.versions.sub": "最新版 1.1.0 + 旧版 v1.0.0",
+    "stats.languages.label": "种界面语言", "stats.languages.sub": "繁體中文・简体中文・English",
+    "layer.features.kicker": "LAYER 01 · GAME WORLD", "layer.features.title": "游戏特色", "layer.features.desc": "原生引擎、完整剧情与官方模组，一套搞定。",
+    "f1.title": "原生布娃娃引擎", "f1.desc": "敌人、行人与玩家死亡时由多关节 Verlet 物理骨架倒地，具备重力、碰撞、关节限制与冲击力；原生内置，不依赖模组。",
+    "f2.title": "更聪明的战术 AI", "f2.desc": "敌人会判断视线遮挡、侧翼包抄、中距离走位、受击找掩体、低血量撤退，还会分群保持间距与绕路。",
+    "f3.title": "六章主线与五条结局", "f3.desc": "从序章到第六章「山雨」，包含 6 位主角、皮卡尔岛、摩根山居、成年杰克自由探索与五种结局分支。",
+    "f4.title": "存档与作弊码", "f4.desc": "支持自动存档、手动多存档位、SAV 导出导入；报纸分类广告藏有 6 位数作弊码，解锁无敌、召唤车辆、全武器等效果。",
+    "f5.title": "官方模组工坊", "f5.desc": "13 个官方模组随启动器内置：5 个任务模组共 15 张可重复委托、6 个趣味玩法、画质升级与范例模组。",
+    "f6.title": "启动器整合体验", "f6.desc": "Electron 桌面启动器整合多版本下载、自动查找 GTA-TM.exe、一键启动、官方工坊与一键卸载，三语界面即时切换。",
+    "mods.banner.kicker": "OFFICIAL MOD WORKSHOP", "mods.banner.title": "官方模组库",
+    "mods.banner.desc": "所有模组皆由 GTA-TM 自制。8 KB 以下的小文件可直接从官网下载；超过 8 KB 的模组请到启动器工坊一键安装，版本与更新日志都在那里。",
+    "mods.banner.b1": "官方审核", "mods.banner.b2": "13 个官方模组", "mods.banner.b3": "文件大小限制 8 KB",
+    "mods.catalog.kicker": "OFFICIAL CATALOG", "mods.catalog.title": "官方模组列表", "mods.status": "已就绪 · {count} 个模组",
+    "mods.rule.label": "官网下载规则",
+    "mods.rule.text": "文件大小 ≤ 8 KB 可直接下载；超过 8 KB 会弹出提示「文件过大，请前往启动器下载」。",
+    "mods.searchPlaceholder": "搜索模组名称、作者或说明…",
+    "cat.all": "全部", "cat.missions": "任务模组", "cat.fun": "趣味玩法", "cat.graphics": "画质升级", "cat.example": "范例",
+    "mods.empty": "找不到符合条件的模组。",
+    "mods.details": "说明与更新日志", "mods.description": "模组说明", "mods.changelog": "更新日志", "mods.compat": "兼容游戏 {version}",
+    "mods.format": "PAK", "mods.official": "官方审核", "mods.download": "下载模组", "mods.direct": "可直接下载", "mods.launcherOnly": "启动器下载",
+    "mods.fileSize": "文件 {size}", "mods.author": "作者 GTA-TM", "mods.sha": "SHA-256",
+    "mods.installHint": "官网下载的 .pak 可放进游戏 mods 文件夹，或直接用启动器工坊安装。",
+    "mods.noChangelog": "首次发布。",
+    "toast.downloaded": "已开始下载「{name}」。",
+    "oversize.kicker": "DOWNLOAD LIMIT", "oversize.title": "文件过大",
+    "oversize.body": "「{name}」的文件大小为 {size}，超过官网直接下载上限 {limit}。",
+    "oversize.callout": "文件过大，请前往启动器下载",
+    "oversize.steps": "打开启动器 → 进入「模组工坊」→ 找到「{name}」→ 点击「安装」。",
+    "oversize.close": "关闭", "oversize.goLauncher": "前往启动器介绍",
+    "layer.launcher.kicker": "LAYER 03 · DESKTOP LAUNCHER", "layer.launcher.title": "比游戏还顺手的启动器",
+    "layer.launcher.desc": "下载页、版本卡片、官方工坊、模组安装教程、一键启动与一键卸载，全部收在同一套暖黑橙色调的桌面界面里。官网跟它用同一套配色与分层风格，一眼就认得。",
+    "launcher.b2": "繁體中文・简体中文・English", "launcher.b3": "一键安装／卸载", "launcher.b4": "离线模组工坊",
+    "launcher.tab.workshop": "模组工坊", "launcher.tab.launch": "启动游戏",
+    "launcher.cap.workshop": "官方模组工坊：13 个模组、搜索、分类、一键安装与卸载。",
+    "launcher.cap.launch": "启动游戏页：设置 GTA-TM.exe、一键启动、一键卸载游戏。",
+    "launcher.alt.workshop": "GTA-TM Launcher 模组工坊界面",
+    "launcher.alt.launch": "GTA-TM Launcher 启动游戏界面，含一键卸载游戏按钮",
+    "lf1.title": "多版本下载与安装", "lf1.desc": "下载页可选最新版 1.1.0 或旧版 v1.0.0（第一次大型正式版，可直接跳关）；两版路径分开，下载进度、复制安装包与静默安装全自动完成。",
+    "lf2.title": "官方模组工坊", "lf2.desc": "13 个官方模组一键安装、更新与卸载；离线也能浏览目录，其他模组设置不会被覆盖。",
+    "lf3.title": "一键启动与一键卸载", "lf3.desc": "保存路径后直接启动 GTA-TM.exe；也能在启动游戏页一键卸载游戏，走官方卸载程序并清除残留文件夹与设置。",
+    "lf4.title": "三语界面与模组安装教程", "lf4.desc": "繁體中文、简体中文、English 即时切换；「启动游戏」页内置 .js、模组文件夹与 .pak 安装教程。",
+    "lf5.title": "原生文件对话框与状态提示", "lf5.desc": "选择安装文件夹与可执行文件时使用当前语言的系统对话框；下载、安装与工坊操作都有清楚的状态提示。",
+    "launcher.note": "启动器安装程序为 Windows 桌面版；官网只介绍功能与模组，不在这里提供可执行文件下载。要用完整工坊与一键安装，请打开你电脑上的 GTA-TM Launcher。",
+    "layer.guide.kicker": "LAYER 04 · HOW TO DOWNLOAD", "layer.guide.title": "下载指南", "layer.guide.desc": "官网下载与启动器安装的分工很简单：小文件直接下载，大文件交给启动器。",
+    "g1.title": "官网挑模组", "g1.desc": "在官方模组库搜索、分类，查看版本与说明。文件 ≤ 8 KB 立即下载 .pak；超过 8 KB 会提示前往启动器。",
+    "g2.title": "启动器一键安装", "g2.desc": "打开启动器 →「模组工坊」→ 找到同一个模组，点击「安装」或「更新」；启动器会下载并放进游戏 mods 文件夹。",
+    "g3.title": "进游戏开关", "g3.desc": "进入游戏主菜单的「设置 → 模组」开启或关闭模组，重新启动游戏后生效。",
+    "limit.kicker": "DOWNLOAD LIMIT · 8 KB", "limit.title": "下载上限怎么算？",
+    "limit.body": "官网直接下载上限推荐设为 8 KB（8192 字节）：目前 13 个官方模组中，7 个趣味玩法与画质模组可直接下载；其余 6 个（5 个任务模组＋蜘蛛侠）点击下载时会弹出「文件过大，请前往启动器下载」提示。",
+    "limit.scale0": "0 KB", "limit.scale1": "8 KB 官网上限", "limit.scale2": "启动器下载",
+    "limit.note": "官网不会提供超过上限的文件下载；请改用启动器官方模组工坊安装，确保获取正确版本与更新。",
+    "manual.kicker": "MANUAL INSTALL", "manual.title": "手动安装也支持",
+    "manual.desc": "官网下载的 .pak 与 .zip 可直接放进游戏文件夹的 mods 目录，启动游戏时会自动解压加载；启动器工坊安装只是更方便的选择。",
+    "manual.tag": "免改原版文件",
+    "footer.disclaimer": "本网站为同人游戏《Grand Theft Auto: Twisted Mayhem》（GTA: 扭曲的混乱）的同人介绍网站。本作与 Rockstar Games、Take-Two Interactive 及 GTA 官方系列无关，仅供非商业同人交流。"
+  },
+  "en": {
+    "site.title": "GTA: Twisted Mayhem Official Website",
+    "brand.sub": "OFFICIAL SITE",
+    "nav.label": "NAVIGATION",
+    "nav.home": "Home", "nav.homeSub": "Game & official site",
+    "nav.features": "Game Features", "nav.featuresSub": "Physics · AI · Story",
+    "nav.mods": "Official Mods", "nav.modsSub": "13 official mods",
+    "nav.launcher": "Launcher", "nav.launcherSub": "Download · Install · Play · Uninstall",
+    "nav.guide": "Download Guide", "nav.guideSub": "8 KB limit & install steps",
+    "side.statusTitle": "Official site online", "side.statusSub": "Official mods · 13 mods",
+    "pages.home.title": "Official Website", "pages.home.sub": "Game overview, official mods and launcher",
+    "pages.features.title": "Game Features", "pages.features.sub": "Native physics, tactical AI and a six-chapter story",
+    "pages.mods.title": "Official Mods", "pages.mods.sub": "Small files download here; larger ones install via the launcher",
+    "pages.launcher.title": "Launcher", "pages.launcher.sub": "Download, install, play and uninstall in one place",
+    "pages.guide.title": "Download Guide", "pages.guide.sub": "How website downloads and launcher installs work",
+    "hero.title": "Twisted <em>Mayhem</em>",
+    "hero.desc": "A complete six-chapter fan-made action epic. Fight from the Prologue to Chapter 6 — “Cloudburst” — through street shootouts, heists and high-speed chases, with sharper enemies, native ragdoll physics and the official mod workshop shaping the ending you get.",
+    "hero.b1": "Fan-made Action", "hero.b2": "6 Full Chapters", "hero.b3": "5 Endings", "hero.b4": "Official Mod Workshop",
+    "hero.ctaMods": "Explore Mods", "hero.ctaLauncher": "Meet the Launcher",
+    "hero.note": "Website direct download limit: <strong>8 KB</strong>. Anything larger will prompt you to download from the launcher.",
+    "stats.chapters.label": "Main Story Chapters", "stats.chapters.sub": "Prologue → Chapter 6 “Cloudburst”",
+    "stats.mods.label": "Official Mods", "stats.mods.sub": "Missions · Fun · Graphics · Example",
+    "stats.versions.label": "Game Versions", "stats.versions.sub": "Latest 1.1.0 + Legacy v1.0.0",
+    "stats.languages.label": "Interface Languages", "stats.languages.sub": "繁體中文 · 简体中文 · English",
+    "layer.features.kicker": "LAYER 01 · GAME WORLD", "layer.features.title": "Game Features", "layer.features.desc": "A native engine, a full story and official mods — all in one place.",
+    "f1.title": "Native Ragdoll Engine", "f1.desc": "Enemies, civilians and the player collapse with a multi-joint Verlet skeleton, complete with gravity, collisions, joint limits and impact forces — built in, not a mod.",
+    "f2.title": "Smarter Tactical AI", "f2.desc": "Enemies read line-of-sight cover, flank, reposition at mid range, seek cover when hit and retreat at low health — while squads keep spacing and route around blocks.",
+    "f3.title": "Six Chapters, Five Endings", "f3.desc": "From the Prologue to Chapter 6 “Cloudburst”, featuring 6 protagonists, Picard Island, the Morgan hillside home, adult Jack roaming freely and five ending branches.",
+    "f4.title": "Saves & Cheat Codes", "f4.desc": "Auto-save, multiple manual save slots and SAV export/import. Classified ads in newspapers hide 6-digit cheat codes for invincibility, vehicle spawns and all weapons.",
+    "f5.title": "Official Mod Workshop", "f5.desc": "13 official mods ship with the launcher: 5 mission mods with 15 repeatable jobs, 6 fun mods, a graphics upgrade and an example mod.",
+    "f6.title": "Launcher Integration", "f6.desc": "The Electron desktop launcher handles multi-version downloads, auto-finds GTA-TM.exe, launches in one click, hosts the mod workshop and uninstalls cleanly — switchable across three languages.",
+    "mods.banner.kicker": "OFFICIAL MOD WORKSHOP", "mods.banner.title": "Official Mod Library",
+    "mods.banner.desc": "Every mod here is made by the GTA-TM team. Files under 8 KB download straight from the website; anything over 8 KB is installed with one click in the launcher’s Mod Workshop, where versions and changelogs live.",
+    "mods.banner.b1": "Official Review", "mods.banner.b2": "13 Official Mods", "mods.banner.b3": "8 KB Website Limit",
+    "mods.catalog.kicker": "OFFICIAL CATALOG", "mods.catalog.title": "Official Mod List", "mods.status": "Ready · {count} mods",
+    "mods.rule.label": "WEBSITE RULE",
+    "mods.rule.text": "Files at or under 8 KB download directly. Anything larger shows “File is too large — please download it from the launcher”.",
+    "mods.searchPlaceholder": "Search mod name, author or description…",
+    "cat.all": "All", "cat.missions": "Missions", "cat.fun": "Fun", "cat.graphics": "Graphics", "cat.example": "Example",
+    "mods.empty": "No mods match your filters.",
+    "mods.details": "Details & Changelog", "mods.description": "Description", "mods.changelog": "Changelog", "mods.compat": "Game {version}",
+    "mods.format": "PAK", "mods.official": "Official", "mods.download": "Download Mod", "mods.direct": "Direct Download", "mods.launcherOnly": "Launcher Download",
+    "mods.fileSize": "File {size}", "mods.author": "By GTA-TM", "mods.sha": "SHA-256",
+    "mods.installHint": "Place a website-downloaded .pak in the game’s mods folder, or simply install it from the launcher workshop.",
+    "mods.noChangelog": "Initial release.",
+    "toast.downloaded": "Downloading “{name}”.",
+    "oversize.kicker": "DOWNLOAD LIMIT", "oversize.title": "File Too Large",
+    "oversize.body": "“{name}” is {size}, which exceeds the website’s direct download limit of {limit}.",
+    "oversize.callout": "File is too large — please download it from the launcher",
+    "oversize.steps": "Open the Launcher → Mod Workshop → Find “{name}” → Click Install.",
+    "oversize.close": "Close", "oversize.goLauncher": "About the Launcher",
+    "layer.launcher.kicker": "LAYER 03 · DESKTOP LAUNCHER", "layer.launcher.title": "A launcher that feels as good as the game",
+    "layer.launcher.desc": "Download page, version cards, official workshop, mod install guide, one-click launch and one-click uninstall — all wrapped in the same warm black and orange desktop UI. This website shares the exact palette and layered layout, so it feels like home.",
+    "launcher.b2": "繁體中文 · 简体中文 · English", "launcher.b3": "One-click Install / Uninstall", "launcher.b4": "Offline Mod Workshop",
+    "launcher.tab.workshop": "Mod Workshop", "launcher.tab.launch": "Launch Game",
+    "launcher.cap.workshop": "Official Mod Workshop: 13 mods with search, categories, one-click install and uninstall.",
+    "launcher.cap.launch": "Launch Game page: set GTA-TM.exe, launch in one click and uninstall the game.",
+    "launcher.alt.workshop": "GTA-TM Launcher Mod Workshop screen",
+    "launcher.alt.launch": "GTA-TM Launcher Launch Game screen with the Uninstall Game button",
+    "lf1.title": "Multi-version Downloads & Setup", "lf1.desc": "Choose the latest 1.1.0 or legacy v1.0.0 (the first big release with direct chapter skip); each version uses its own folder while download progress, installer copying and silent setup run automatically.",
+    "lf2.title": "Official Mod Workshop", "lf2.desc": "Install, update and uninstall 13 official mods in one click. The catalog works offline and other mod settings stay untouched.",
+    "lf3.title": "One-click Launch & Uninstall", "lf3.desc": "Save the path and launch GTA-TM.exe straight away. The Launch Game page can also uninstall the game, running the official uninstaller and removing leftover folders and settings.",
+    "lf4.title": "Trilingual UI & Mod Install Guide", "lf4.desc": "Switch live between 繁體中文, 简体中文 and English. The Launch Game page includes built-in guides for .js files, mod folders and .pak archives.",
+    "lf5.title": "Native Dialogs & Clear Status", "lf5.desc": "Folder and executable pickers use native dialogs in the current language, while downloads, installs and workshop actions report clear status messages.",
+    "launcher.note": "The launcher installer is a Windows desktop app. This website only introduces its features and mods — no executable downloads here. To use the full workshop and one-click install, open GTA-TM Launcher on your PC.",
+    "layer.guide.kicker": "LAYER 04 · HOW TO DOWNLOAD", "layer.guide.title": "Download Guide", "layer.guide.desc": "The split is simple: small files download right here; large files go through the launcher.",
+    "g1.title": "Pick a Mod Here", "g1.desc": "Search and filter the official library, then check versions and details. Files at or under 8 KB download as .pak immediately; anything larger points you to the launcher.",
+    "g2.title": "One-click Install in Launcher", "g2.desc": "Open the launcher → Mod Workshop → find the same mod and press Install or Update. The launcher downloads it into the game’s mods folder.",
+    "g3.title": "Toggle In-game", "g3.desc": "Open Settings → Mods from the game’s main menu to enable or disable mods, then restart the game to apply.",
+    "limit.kicker": "DOWNLOAD LIMIT · 8 KB", "limit.title": "How the download limit works",
+    "limit.body": "The recommended direct download limit is 8 KB (8,192 bytes): 7 of the 13 official mods — the fun and graphics mods — can be downloaded here, while the other 6 (the 5 mission mods and Spider-Man) show “File is too large — please download it from the launcher”.",
+    "limit.scale0": "0 KB", "limit.scale1": "8 KB website limit", "limit.scale2": "Launcher download",
+    "limit.note": "The website never serves files over the limit. Use the launcher’s official Mod Workshop instead to get the right version and updates.",
+    "manual.kicker": "MANUAL INSTALL", "manual.title": "Manual install still works",
+    "manual.desc": "Website-downloaded .pak and .zip files can be dropped into the game’s mods folder and are extracted and loaded at startup. Installing through the launcher workshop is simply more convenient.",
+    "manual.tag": "No base-file edits",
+    "footer.disclaimer": "This is a fan-made showcase website for the fan-made game Grand Theft Auto: Twisted Mayhem. It is not affiliated with Rockstar Games, Take-Two Interactive or the official GTA series, and is strictly non-commercial."
+  }
+};
+
+const state = {
+  lang: "zh-Hant",
+  activeSection: "home",
+  cat: "all",
+  q: "",
+  shot: "workshop",
+  modalModId: null,
+  toastTimer: null
+};
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function t(key, vars) {
+  const pack = I18N[state.lang] || I18N["zh-Hant"];
+  let s = pack[key];
+  if (s == null) s = I18N["zh-Hant"][key];
+  if (s == null) return key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m));
+  return s;
+}
+function localized(obj) {
+  if (obj == null) return "";
+  if (typeof obj === "string") return obj;
+  return obj[state.lang] || obj["zh-Hant"] || obj["zh-Hans"] || obj.en || "";
+}
+function formatBytes(n) {
+  if (!Number.isFinite(n) || n <= 0) return "0 B";
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+  return (n / (1024 * 1024)).toFixed(2) + " MB";
+}
+function formatLimit() {
+  return (DOWNLOAD_LIMIT_BYTES / 1024) + " KB";
+}
+function isDirect(mod) {
+  return Number(mod.size) <= DOWNLOAD_LIMIT_BYTES && !!mod.downloadBase64;
+}
+
+/* ---------- Static i18n ---------- */
+function applyI18n() {
+  document.documentElement.lang = state.lang === "zh-Hant" ? "zh-Hant" : state.lang === "zh-Hans" ? "zh-Hans" : "en";
+  document.title = t("site.title");
+  $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  $$("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  $$(".lang-select").forEach((el) => { el.value = state.lang; });
+  $("#sideStatusSub").textContent = t("side.statusSub");
+  const chip = $("#modsStatusChip");
+  if (chip) chip.textContent = t("mods.status", { count: MODS.length });
+  updateHeader();
+  updateShotUi();
+  renderFilterChips();
+  renderMods();
+  if (state.modalModId) renderOversizeModal();
+}
+
+/* ---------- Header & scroll spy ---------- */
+function updateHeader() {
+  const id = state.activeSection || "home";
+  const title = $("#pageTitle");
+  const sub = $("#pageSub");
+  if (title) title.textContent = t("pages." + id + ".title");
+  if (sub) sub.textContent = t("pages." + id + ".sub");
+  $$("[data-nav]").forEach((el) => el.classList.toggle("active", el.dataset.nav === id));
+}
+function setupScrollSpy() {
+  const ids = ["home", "features", "mods", "launcher", "guide"];
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const y = window.scrollY + Math.min(window.innerHeight * 0.28, 190);
+      let current = "home";
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      });
+      if (current !== state.activeSection) {
+        state.activeSection = current;
+        updateHeader();
+      }
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+}
+
+/* ---------- Mods ---------- */
+const CAT_ORDER = ["all", "missions", "fun", "graphics", "example"];
+function countByCat(cat) {
+  if (cat === "all") return MODS.length;
+  return MODS.filter((m) => m.category === cat).length;
+}
+function filteredMods() {
+  const q = state.q.trim().toLowerCase();
+  return MODS.filter((m) => {
+    if (state.cat !== "all" && m.category !== state.cat) return false;
+    if (!q) return true;
+    const hay = [
+      localized(m.name), localized(m.summary), localized(m.description),
+      m.id, m.author || "GTA-TM", m.version, m.file, m.category
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+}
+function renderFilterChips() {
+  const wrap = $("#modFilters");
+  if (!wrap) return;
+  wrap.innerHTML = CAT_ORDER.map((cat) => {
+    const count = countByCat(cat);
+    return '<button type="button" class="filter-chip' + (state.cat === cat ? " active" : "") + '" data-cat="' + esc(cat) + '">' +
+      '<span>' + esc(t("cat." + cat)) + '</span><span class="count">' + count + '</span></button>';
+  }).join("");
+}
+function renderMods() {
+  const grid = $("#modGrid");
+  const empty = $("#modEmpty");
+  if (!grid) return;
+  const list = filteredMods();
+  if (empty) {
+    empty.textContent = t("mods.empty");
+    empty.classList.toggle("hidden", list.length > 0);
+  }
+  grid.innerHTML = list.map((m) => {
+    const name = localized(m.name);
+    const initial = Array.from(name.trim())[0] || "M";
+    const direct = isDirect(m);
+    const desc = localized(m.description) || localized(m.summary);
+    const changelog = localized(m.changelog) || t("mods.noChangelog");
+    const sizeText = formatBytes(m.size);
+    const sizePill = direct
+      ? '<span class="mod-pill direct">' + esc(t("mods.direct")) + '</span>'
+      : '<span class="mod-pill large">' + esc(t("mods.launcherOnly")) + '</span>';
+    return '<article class="mod-card' + (direct ? " is-small" : "") + '" data-mod-id="' + esc(m.id) + '">' +
+      '<div class="mod-head">' +
+        '<span class="mod-icon" aria-hidden="true">' + esc(initial) + '</span>' +
+        '<div class="mod-title-wrap">' +
+          '<h4 class="mod-name">' + esc(name) + '</h4>' +
+          '<div class="mod-author">' + esc(t("mods.author")) + ' · v' + esc(m.version) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mod-meta">' +
+        '<span class="mod-pill official">' + esc(t("mods.official")) + '</span>' +
+        '<span class="mod-pill">' + esc(t("cat." + m.category)) + '</span>' +
+        '<span class="mod-pill">' + esc(t("mods.compat", { version: m.gameVersion || "1.1.0" })) + '</span>' +
+        '<span class="mod-pill">' + esc(m.format ? String(m.format).toUpperCase() : t("mods.format")) + '</span>' +
+        sizePill +
+      '</div>' +
+      '<p class="mod-summary">' + esc(localized(m.summary)) + '</p>' +
+      '<details class="mod-details">' +
+        '<summary>' + esc(t("mods.details")) + '</summary>' +
+        '<div class="mod-details-body">' +
+          '<div class="mod-detail-block"><span>' + esc(t("mods.description")) + '</span><p>' + esc(desc) + '</p></div>' +
+          '<div class="mod-detail-block"><span>' + esc(t("mods.changelog")) + '</span><p>' + esc(changelog) + '</p></div>' +
+          '<div class="mod-detail-block"><span>' + esc(t("mods.sha")) + '</span><code>' + esc(m.sha256) + '</code></div>' +
+          '<div class="mod-install-hint">' + esc(t("mods.installHint")) + '</div>' +
+        '</div>' +
+      '</details>' +
+      '<div class="mod-foot">' +
+        '<span class="mod-size-note"><strong>' + esc(sizeText) + '</strong></span>' +
+        '<button type="button" class="btn ' + (direct ? "primary" : "ghost") + ' small" data-action="download" data-id="' + esc(m.id) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>' +
+          '<span>' + esc(t("mods.download")) + '</span>' +
+        '</button>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
+/* ---------- Downloads & oversize modal ---------- */
+function decodeBase64(b64) {
+  const bin = atob(b64);
+  const len = bin.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+function triggerPakDownload(mod) {
+  try {
+    const bytes = decodeBase64(mod.downloadBase64);
+    const blob = new Blob([bytes], { type: "application/zip" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = mod.fileName || (mod.id + "-" + mod.version + ".pak");
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1800);
+    showToast(t("toast.downloaded", { name: localized(mod.name) }), "good");
+  } catch (err) {
+    console.error("Download failed", err);
+    showToast(t("oversize.callout"), "warn");
+  }
+}
+function handleDownload(modId) {
+  const mod = MODS.find((m) => m.id === modId);
+  if (!mod) return;
+  if (isDirect(mod)) {
+    triggerPakDownload(mod);
+  } else {
+    openOversizeModal(mod.id);
+  }
+}
+function openOversizeModal(modId) {
+  state.modalModId = modId;
+  renderOversizeModal();
+  const modal = $("#modModal");
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  const focusBtn = $("#modalClose");
+  if (focusBtn) setTimeout(() => focusBtn.focus(), 30);
+}
+function closeOversizeModal() {
+  state.modalModId = null;
+  const modal = $("#modModal");
+  if (modal) modal.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+function renderOversizeModal() {
+  if (!state.modalModId) return;
+  const mod = MODS.find((m) => m.id === state.modalModId);
+  if (!mod) return;
+  const name = localized(mod.name);
+  const body = $("#modalBody");
+  const steps = $("#modalSteps");
+  if (body) body.textContent = t("oversize.body", { name: name, size: formatBytes(mod.size), limit: formatLimit() });
+  if (steps) steps.textContent = t("oversize.steps", { name: name });
+  const callout = $("#modalCallout");
+  if (callout) callout.textContent = t("oversize.callout");
+}
+function showToast(message, kind) {
+  const toast = $("#toast");
+  const text = $("#toastText");
+  if (!toast || !text) return;
+  text.textContent = message;
+  toast.classList.remove("hidden", "good");
+  if (kind === "good") toast.classList.add("good");
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+}
+
+/* ---------- Launcher screenshots ---------- */
+function updateShotUi() {
+  const shot = SHOTS[state.shot] || SHOTS.workshop;
+  const img = $("#shotImage");
+  const cap = $("#shotCaption");
+  const winTitle = $("#shotWindowTitle");
+  if (img) {
+    img.src = shot.src;
+    img.alt = t(shot.altKey);
+  }
+  if (cap) cap.textContent = t(shot.capKey);
+  if (winTitle) winTitle.textContent = shot.title;
+  $$(".shot-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.shot === state.shot));
+}
+
+/* ---------- Events ---------- */
+function bindEvents() {
+  $$(".lang-select").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const next = sel.value;
+      if (!I18N[next]) return;
+      state.lang = next;
+      try { localStorage.setItem("gtatm_site_lang", next); } catch (e) {}
+      applyI18n();
+    });
+  });
+
+  const search = $("#modSearch");
+  if (search) {
+    search.addEventListener("input", () => {
+      state.q = search.value || "";
+      renderMods();
+    });
+  }
+
+  const filters = $("#modFilters");
+  if (filters) {
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.cat = btn.dataset.cat;
+      renderFilterChips();
+      renderMods();
+    });
+  }
+
+  const grid = $("#modGrid");
+  if (grid) {
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest('[data-action="download"]');
+      if (!btn) return;
+      handleDownload(btn.dataset.id);
+    });
+  }
+
+  const modal = $("#modModal");
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeOversizeModal();
+    });
+  }
+  const modalClose = $("#modalClose");
+  if (modalClose) modalClose.addEventListener("click", closeOversizeModal);
+  const modalGo = $("#modalGoLauncher");
+  if (modalGo) {
+    modalGo.addEventListener("click", () => {
+      closeOversizeModal();
+      const target = document.getElementById("launcher");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.modalModId) closeOversizeModal();
+  });
+
+  const shotTabs = $(".shot-tabs");
+  if (shotTabs) {
+    shotTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".shot-tab");
+      if (!btn || !SHOTS[btn.dataset.shot]) return;
+      state.shot = btn.dataset.shot;
+      updateShotUi();
+    });
+  }
+
+  /* Scroll spy + close mobile nav on click */
+  $$('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", () => {
+      const id = a.getAttribute("href").slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        // let native anchor scroll, then sync active state promptly
+        setTimeout(() => {
+          if (state.activeSection !== id) {
+            state.activeSection = id;
+            updateHeader();
+          }
+        }, 20);
+      }
+    });
+  });
+}
+
+function init() {
+  let saved = null;
+  try { saved = localStorage.getItem("gtatm_site_lang"); } catch (e) {}
+  if (saved && I18N[saved]) state.lang = saved;
+  else state.lang = "zh-Hant";
+  bindEvents();
+  setupScrollSpy();
+  applyI18n();
+}
+init();
+</script>
+</body>
+</html>
